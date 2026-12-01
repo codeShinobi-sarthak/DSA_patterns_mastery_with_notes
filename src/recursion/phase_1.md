@@ -22,11 +22,11 @@ Every recursive function must have **two essential parts**:
 | 🔁 Recursive Case | The part where the function calls itself with a smaller input |
 
 ### 📌 Example: Factorial of N
-```java
-int factorial(int n) {
-    if (n == 0) return 1;              // ✅ Base Case
-    return n * factorial(n - 1);       // 🔁 Recursive Case
-}
+```python
+def factorial(n: int) -> int:
+    if n == 0:
+        return 1                       # ✅ Base Case
+    return n * factorial(n - 1)        # 🔁 Recursive Case
 ```
 
 ---
@@ -53,12 +53,13 @@ factorial(3)
 
 ## 🧨 4. Infinite Recursion & Stack Overflow
 
-⚠️ If there's **no base case** or it’s not reachable, the function keeps calling itself → causes a **StackOverflowError** in Java!
+⚠️ If there's **no base case** or it’s not reachable, the function keeps calling itself → causes a **RecursionError** in Python!
 
-```java
-int recurse(int n) {
-    return recurse(n - 1); // ❌ No base case
-}
+> 🐍 Python stops at about **1000** nested calls by default. You can raise the limit with `sys.setrecursionlimit()`.
+
+```python
+def recurse(n: int) -> int:
+    return recurse(n - 1)  # ❌ No base case
 ```
 
 ---
@@ -75,17 +76,17 @@ Ask yourself:
 ## 🛠️ 6. Try This Exercise (Dry Run on Paper)
 
 ### Print numbers from N to 1 using recursion:
-```java
-void printNto1(int n) {
-    if (n == 0) return;
-    System.out.println(n);
-    printNto1(n - 1);
-}
+```python
+def print_n_to_1(n: int) -> None:
+    if n == 0:
+        return
+    print(n)
+    print_n_to_1(n - 1)
 ```
 
 Try for `n = 3`. ✍️ Trace on paper:
 ```
-printNto1(3)
+print_n_to_1(3)
 → print 3
 → print 2
 → print 1

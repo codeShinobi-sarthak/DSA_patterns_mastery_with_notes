@@ -44,8 +44,8 @@ This is the heart of the pattern.
 * **Recurrence**: `dp[i] = min(dp[j-1] + 1)` for all `j <= i` where the substring `s[j-1...i-1]` is a palindrome. You typically pre-compute a table that tells you if any substring `s[i...j]` is a palindrome.
 
 ### Boolean Parenthesization
-* **Problem**: Given a boolean expression like `T^F|T`, find the number of ways to place parentheses so that the expression evaluates to `true`.
-* **State**: `dp[i][j][isTrue]`, representing the number of ways the sub-expression `s[i...j]` can be parenthesized to evaluate to the boolean `isTrue`.
+* **Problem**: Given a boolean expression like `T^F|T`, find the number of ways to place parentheses so that the expression evaluates to `True`.
+* **State**: `dp[i][j][is_true]`, representing the number of ways the sub-expression `s[i...j]` can be parenthesized to evaluate to the boolean `is_true`.
 * **Recurrence**: Iterate through all operators `k` in the range. For each operator, combine the results from the left subproblem (`dp[i][k-1]`) and the right subproblem (`dp[k+1][j]`).
 
 ***

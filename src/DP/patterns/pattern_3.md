@@ -44,23 +44,23 @@ dp[i][j] = dp[i-1][j] + dp[i][j-1]
 
 ---
 
-### 💻 Java Code
+### 💻 Python Code
 
-```java
-public int uniquePaths(int m, int n) {
-    int[][] dp = new int[m][n];
+```python
+def unique_paths(m: int, n: int) -> int:
+    dp = [[0] * n for _ in range(m)]  # never [[0] * n] * m: that repeats one row
 
-    // First row and column have only one path
-    for (int i = 0; i < m; i++) dp[i][0] = 1;
-    for (int j = 0; j < n; j++) dp[0][j] = 1;
+    # First row and column have only one path
+    for i in range(m):
+        dp[i][0] = 1
+    for j in range(n):
+        dp[0][j] = 1
 
-    for (int i = 1; i < m; i++) {
-        for (int j = 1; j < n; j++) {
-            dp[i][j] = dp[i-1][j] + dp[i][j-1];
-        }
-    }
-    return dp[m-1][n-1];
-}
+    for i in range(1, m):
+        for j in range(1, n):
+            dp[i][j] = dp[i - 1][j] + dp[i][j - 1]
+
+    return dp[m - 1][n - 1]
 ```
 
 ---
@@ -82,29 +82,27 @@ dp[i][j] = grid[i][j] + min(dp[i-1][j], dp[i][j-1])
 
 ---
 
-### 💻 Java Code
+### 💻 Python Code
 
-```java
-public int minPathSum(int[][] grid) {
-    int m = grid.length, n = grid[0].length;
-    int[][] dp = new int[m][n];
+```python
+def min_path_sum(grid: list[list[int]]) -> int:
+    m, n = len(grid), len(grid[0])
+    dp = [[0] * n for _ in range(m)]
 
-    dp[0][0] = grid[0][0];
+    dp[0][0] = grid[0][0]
 
-    // Fill first row and col
-    for (int i = 1; i < m; i++)
-        dp[i][0] = dp[i-1][0] + grid[i][0];
-    for (int j = 1; j < n; j++)
-        dp[0][j] = dp[0][j-1] + grid[0][j];
+    # Fill first row and col
+    for i in range(1, m):
+        dp[i][0] = dp[i - 1][0] + grid[i][0]
+    for j in range(1, n):
+        dp[0][j] = dp[0][j - 1] + grid[0][j]
 
-    // Fill rest of grid
-    for (int i = 1; i < m; i++) {
-        for (int j = 1; j < n; j++) {
-            dp[i][j] = grid[i][j] + Math.min(dp[i-1][j], dp[i][j-1]);
-        }
-    }
-    return dp[m-1][n-1];
-}
+    # Fill rest of grid
+    for i in range(1, m):
+        for j in range(1, n):
+            dp[i][j] = grid[i][j] + min(dp[i - 1][j], dp[i][j - 1])
+
+    return dp[m - 1][n - 1]
 ```
 
 ---
@@ -113,18 +111,15 @@ public int minPathSum(int[][] grid) {
 
 You only need the **previous row or column**, so you can reduce space from `O(m*n)` ➡️ `O(n)`
 
-```java
-public int uniquePathsOptimized(int m, int n) {
-    int[] dp = new int[n];
-    Arrays.fill(dp, 1); // first row
+```python
+def unique_paths_optimized(m: int, n: int) -> int:
+    dp = [1] * n  # first row
 
-    for (int i = 1; i < m; i++) {
-        for (int j = 1; j < n; j++) {
-            dp[j] += dp[j - 1];
-        }
-    }
-    return dp[n - 1];
-}
+    for _ in range(1, m):
+        for j in range(1, n):
+            dp[j] += dp[j - 1]
+
+    return dp[n - 1]
 ```
 
 ---

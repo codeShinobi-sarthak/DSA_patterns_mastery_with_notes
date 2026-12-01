@@ -1,4 +1,4 @@
-# 🔥 HashMap + Subarray + Prefix Count with K
+# 🔥 Hash Map (`dict`) + Subarray + Prefix Count with K
 
 > **"A clever way to count what's behind, so we can conquer what's ahead."**
 
@@ -8,9 +8,9 @@
 
 This pattern helps us **count subarrays with a specific property** (like a sum or number of odds) using:
 - A **prefix count** (running tally of some property).
-- A **HashMap** to track how often each prefix value occurred.
+- A **Hash Map** (`dict`) to track how often each prefix value occurred.
 - A formula:  
-  🔑 **If `prefixSum[j] - prefixSum[i] = K`, then subarray (i+1 to j) has the desired property.**
+  🔑 **If `prefix_sum[j] - prefix_sum[i] = K`, then subarray (i+1 to j) has the desired property.**
 
 ---
 
@@ -42,21 +42,21 @@ then **each such past moment** represents a valid journey! 🏰
 
 1. **Prefix Count**:
     - Think of prefix count as your "score so far" at each index.
-    - `prefixSum[i]` = total "property" from start up to index `i`.
+    - `prefix_sum[i]` = total "property" from start up to index `i`.
 
 2. **Idea**:
-    - If `prefixSum[j] - prefixSum[i] == K`,  
+    - If `prefix_sum[j] - prefix_sum[i] == K`,  
       it means the subarray from `(i+1)` to `j` **has exactly K property**.
 
-3. **HashMap**:
+3. **Hash Map**:
     - At each point, you ask:
       > "How many times have I seen a prefix that would give me exactly K if I subtract it from now?"
     -
    In code:  
-   ➔ **`count += map.getOrDefault(currentPrefix - k, 0)`**
+   ➔ **`count += seen.get(current_prefix - k, 0)`**
 
 4. **Update the Map**:
-    - After using, **record** that you've now seen `currentPrefix` once more.
+    - After using, **record** that you've now seen `current_prefix` once more.
     - So that future points can benefit from this moment.
 
 ---
@@ -72,28 +72,28 @@ then **each such past moment** represents a valid journey! 🏰
 > a subarray born from the past, realized in the present. 🌸
 
 ---
-## 💻 Java Template
+## 💻 Python Template
 
 ### ⭐ Example: Count subarrays with **exactly K odd numbers**
 
-```java
-public int numberOfSubarrays(int[] nums, int k) {
-    int count = 0;
-    int oddCount = 0;
-    Map<Integer, Integer> map = new HashMap<>();
-    map.put(0, 1); // base case
+```python
+from collections import defaultdict
 
-    for (int num : nums) {
-        if (num % 2 != 0) {
-            oddCount++;
-        }
 
-        count += map.getOrDefault(oddCount - k, 0);
-        map.put(oddCount, map.getOrDefault(oddCount, 0) + 1);
-    }
+def number_of_subarrays(nums: list[int], k: int) -> int:
+    count = 0
+    odd_count = 0
+    seen = defaultdict(int)
+    seen[0] = 1  # base case
 
-    return count;
-}
+    for num in nums:
+        if num % 2 != 0:
+            odd_count += 1
+
+        count += seen.get(odd_count - k, 0)
+        seen[odd_count] += 1
+
+    return count
 ```
 
 ## 🎨 Visual Deep Dive Example
@@ -105,7 +105,7 @@ Let's say:
 
 ---
 
-| Index | Value | Odd Count (Prefix) | What we do? | HashMap                 | How many new subarrays? |
+| Index | Value | Odd Count (Prefix) | What we do? | Hash Map                 | How many new subarrays? |
 |------|-------|--------------------|-------------|-------------------------|-------------------------|
 | 0    | 1     | 1                  | No match    | {0:1, 1:1}              | 0                       |
 | 1    | 1     | 2                  | No match    | {0:1, 1:1, 2:1}         | 0                       |
@@ -119,11 +119,11 @@ Let's say:
 
 Notice the **magical moment**:
 
-- At index 3, **prefixSum = 3**.  
-  Looking back, if there was ever a time prefixSum was `0`, then between that time and now, **we have exactly 3 odds**!
+- At index 3, **prefix_sum = 3**.  
+  Looking back, if there was ever a time prefix_sum was `0`, then between that time and now, **we have exactly 3 odds**!
 
-- At index 4, **prefixSum = 4**.  
-  Look back for prefixSum `1`, and find it → another subarray.
+- At index 4, **prefix_sum = 4**.  
+  Look back for prefix_sum `1`, and find it → another subarray.
 
 ---
 
@@ -133,7 +133,7 @@ Notice the **magical moment**:
 - **Matching**: We search for a "past memory" that fits the K-gap.
 - **Accumulation**: Prefix sums naturally carry the journey’s total until now.
 - **Efficiency**: Instead of checking every past subarray manually (O(n²)),  
-  we check instantly using a HashMap (O(1) lookup)!
+  we check instantly using a `dict` (O(1) lookup)!
 
 ---
 
@@ -152,7 +152,7 @@ Let's walk index-by-index:
 
 ---
 
-| Step | Current num | Is Odd? | Odd Prefix Count | What we need? | HashMap State | How many subarrays here? |
+| Step | Current num | Is Odd? | Odd Prefix Count | What we need? | Hash Map State | How many subarrays here? |
 |:----:|:-----------:|:-------:|:----------------:|:-------------:|:-------------:|:------------------------:|
 | 0    | 2           | No      | 0                | Look for `0-2=-2` | {0:1, 0:1} | 0 |
 | 1    | 1           | Yes     | 1                | Look for `1-2=-1` | {0:1, 1:1} | 0 |
@@ -170,35 +170,35 @@ Let's walk index-by-index:
 
 ```
 Start:
-HashMap = {0:1}  // base case: 0 odd count seen once.
+Hash Map = {0:1}  # base case: 0 odd count seen once.
 
 Step 0: num=2
 - Not odd, prefixOdd = 0
 - Want -2... no such thing! 😂
-- Record 0 → HashMap {0:2}
+- Record 0 → Hash Map {0:2}
 
 Step 1: num=1
 - Odd, prefixOdd = 1
 - Want -1... impossible
-- Record 1 → HashMap {0:2, 1:1}
+- Record 1 → Hash Map {0:2, 1:1}
 
 Step 2: num=3
 - Odd, prefixOdd = 2
-- Want 0 → YES! 2 times (HashMap[0]=2)
+- Want 0 → YES! 2 times (seen[0]=2)
 - So add 2 subarrays!
-- Record 2 → HashMap {0:2, 1:1, 2:1}
+- Record 2 → Hash Map {0:2, 1:1, 2:1}
 
 Step 3: num=4
 - Not odd, prefixOdd = 2 (no change)
-- Want 0 → YES! (HashMap[0]=2)
+- Want 0 → YES! (seen[0]=2)
 - So add 2 subarrays!
-- Record 2 again → HashMap {0:2, 1:1, 2:2}
+- Record 2 again → Hash Map {0:2, 1:1, 2:2}
 
 Step 4: num=1
 - Odd, prefixOdd = 3
-- Want 1 → YES! (HashMap[1]=1)
+- Want 1 → YES! (seen[1]=1)
 - Add 1 subarray
-- Record 3 → HashMap {0:2, 1:1, 2:2, 3:1}
+- Record 3 → Hash Map {0:2, 1:1, 2:2, 3:1}
 ```
 
 ---
@@ -206,16 +206,16 @@ Step 4: num=1
 ## ✨ Key Takeaways
 
 - Think of **prefix count** like a memory of what we’ve seen.
-- `map[prefix] = frequency` allows us to **quickly lookup** valid subarrays.
+- `seen[prefix] = frequency` allows us to **quickly lookup** valid subarrays.
 - You can tweak the **property you're tracking**: sum, odds, evens, etc.
 - Can adapt to `at most K`, `exactly K`, and even range counts.
 
 ---
 
-# 💡 When can we replace HashMap with an Array?
+# 💡 When can we replace a Hash Map (`dict`) with a List (Array)?
 
 ✅ **When the prefix values are small and non-negative**, we can directly use an array as a frequency counter (like how we use counting sort).  
-Think of it as turning our HashMap into an *addressable memory shelf* 📦.
+Think of it as turning our Hash Map into an *addressable memory shelf* 📦.
 
 ---
 
@@ -227,41 +227,37 @@ We calculate the prefix sum of **odd numbers** → this will always be between `
 
 So we can safely do:
 
-```java
-int[] freq = new int[n + 1]; // instead of HashMap
+```python
+freq = [0] * (n + 1)  # instead of a dict
 ```
 
 Same idea applies:
-- `freq[oddCount - k]` gives how many subarrays exist ending at this index.
-- `freq[oddCount]++` updates for future queries.
+- `freq[odd_count - k]` gives how many subarrays exist ending at this index.
+- `freq[odd_count] += 1` updates for future queries.
 
 ---
 
-# 🔁 Java Version with Array instead of HashMap
+# 🔁 Python Version with a List instead of a `dict`
 
-```java
-class Solution {
-    public int numberOfSubarrays(int[] nums, int k) {
-        int n = nums.length;
-        int[] freq = new int[n + 1]; // frequency of prefix odd counts
-        freq[0] = 1; // base case: 0 odd elements seen once
+```python
+def number_of_subarrays(nums: list[int], k: int) -> int:
+    n = len(nums)
+    freq = [0] * (n + 1)  # frequency of prefix odd counts
+    freq[0] = 1  # base case: 0 odd elements seen once
 
-        int oddCount = 0;
-        int result = 0;
+    odd_count = 0
+    result = 0
 
-        for (int num : nums) {
-            if (num % 2 != 0) oddCount++;
+    for num in nums:
+        if num % 2 != 0:
+            odd_count += 1
 
-            if (oddCount >= k) {
-                result += freq[oddCount - k];
-            }
+        if odd_count >= k:  # important: a negative index would wrap around in Python
+            result += freq[odd_count - k]
 
-            freq[oddCount]++;
-        }
+        freq[odd_count] += 1
 
-        return result;
-    }
-}
+    return result
 ```
 
 ---
@@ -271,7 +267,7 @@ class Solution {
 - `freq[x]` means:
   > "I've seen a total of `x` odd numbers up to this point in the past."
 
-- So when `oddCount = 4` and `k = 2`,  
+- So when `odd_count = 4` and `k = 2`,  
   you look back:
   > “How many times did I have exactly `4 - 2 = 2` odds before?”  
   That means those subarrays between then and now have exactly `k` odds!
@@ -281,19 +277,19 @@ class Solution {
 # 🚀 Visual Feeling with Array
 
 Let's say:
-- `oddCount = 3`
+- `odd_count = 3`
 - You're at index 4
 - `freq = [1, 1, 1, 1]`
 
 You do:
 - `freq[3 - 2] = freq[1] = 1` ➝ So, you add +1 to result!
-- Then `freq[3]++ → freq[3] = 2`
+- Then `freq[3] += 1 → freq[3] = 2`
 
-You’re just using array *indexes as keys* like a HashMap 📊
+You’re just using array *indexes as keys* like a Hash Map 📊
 
 ---
 
-# 🧠 When to Prefer Array over HashMap?
+# 🧠 When to Prefer Array over Hash Map?
 
 | Condition                     | Use Array? |
 |------------------------------|------------|
@@ -306,7 +302,7 @@ You’re just using array *indexes as keys* like a HashMap 📊
 
 ## 📦 Bonus Variants
 
-- 🔹 **Subarray Sum Equals K** → Track `prefixSum` instead of odd count.
+- 🔹 **Subarray Sum Equals K** → Track `prefix_sum` instead of odd count.
 - 🔹 **Max Subarray with at most K Distinct** → Use sliding window + freq map.
 - 🔹 **Binary Subarray with Sum K** → Same idea, just with 0/1s.
 

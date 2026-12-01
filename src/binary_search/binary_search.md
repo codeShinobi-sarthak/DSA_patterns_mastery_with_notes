@@ -15,29 +15,28 @@ Binary Search works by repeatedly dividing the **sorted** search space in half u
 4️⃣ If the target is **greater**, search in the **right half**.  
 5️⃣ Repeat until the search space is empty.
 
-### 📌 **Java Implementation**
-```java
-public class BinarySearch {
-    public static int binarySearch(int[] arr, int target) {
-        int left = 0, right = arr.length - 1;
+### 📌 **Python Implementation**
+```python
+def binary_search(arr: list[int], target: int) -> int:
+    left, right = 0, len(arr) - 1
 
-        while (left <= right) {
-            int mid = left + (right - left) / 2; // Avoids overflow
+    while left <= right:
+        mid = left + (right - left) // 2  # (left + right) // 2 is also safe: Python ints don't overflow
 
-            if (arr[mid] == target) return mid; // Found target
-            else if (arr[mid] < target) left = mid + 1; // Search right half
-            else right = mid - 1; // Search left half
-        }
+        if arr[mid] == target:
+            return mid  # Found target
+        elif arr[mid] < target:
+            left = mid + 1  # Search right half
+        else:
+            right = mid - 1  # Search left half
 
-        return -1; // Not found
-    }
+    return -1  # Not found
 
-    public static void main(String[] args) {
-        int[] arr = {1, 3, 5, 7, 9, 11};
-        int target = 5;
-        System.out.println("Index of " + target + ": " + binarySearch(arr, target));
-    }
-}
+
+if __name__ == "__main__":
+    arr = [1, 3, 5, 7, 9, 11]
+    target = 5
+    print(f"Index of {target}: {binary_search(arr, target)}")
 ```
 ### ⏳ **Time Complexity**
 - **Best case:** `O(1)` (if the target is found at the middle)
@@ -57,7 +56,7 @@ Now that we have covered the basics, let's move to **variants**:
 
 # 🔥 **Binary Search Mastery - All Variants** 🔥
 
-We'll go through **all important binary search variants**, covering their **concepts, Java code, and real-world applications.** Let's break them down step by step. 🚀
+We'll go through **all important binary search variants**, covering their **concepts, Python code, and real-world applications.** Let's break them down step by step. 🚀
 
 ---
 
@@ -68,25 +67,30 @@ We'll go through **all important binary search variants**, covering their **conc
 - If `target` is not found, returns **the next greater element’s index**.
 
 ### 🔍 **Example**
-```java
+```python
 arr = [1, 3, 3, 5, 7]
-target = 3 → Output: 1 (first occurrence)
-target = 4 → Output: 3 (first element > 4)
+target = 3  # → Output: 1 (first occurrence)
+target = 4  # → Output: 3 (first element > 4)
 ```
 
-### 📌 **Java Code**
-```java
-public static int lowerBound(int[] arr, int target) {
-    int left = 0, right = arr.length;
+### 📌 **Python Code**
+```python
+def lower_bound(arr: list[int], target: int) -> int:
+    left, right = 0, len(arr)
 
-    while (left < right) {
-        int mid = left + (right - left) / 2;
-        if (arr[mid] >= target) right = mid; // Move left if mid is ≥ target
-        else left = mid + 1; // Move right if mid is < target
-    }
+    while left < right:
+        mid = left + (right - left) // 2
+        if arr[mid] >= target:
+            right = mid  # Move left if mid is ≥ target
+        else:
+            left = mid + 1  # Move right if mid is < target
 
-    return left; // Returns first occurrence or first greater element
-}
+    return left  # Returns first occurrence or first greater element
+
+
+# Built-in equivalent:
+# from bisect import bisect_left
+# bisect_left(arr, target)
 ```
 
 📌 **Time Complexity:** `O(log N)`
@@ -96,28 +100,33 @@ public static int lowerBound(int[] arr, int target) {
 ## **🟣 3. Upper Bound (First element greater than target)**
 ### ✅ **Concept**
 - Returns the **first index where an element is strictly greater** than `target`.
-- Used for **counting occurrences**: `(upperBound - lowerBound) = count of target`.
+- Used for **counting occurrences**: `(upper_bound - lower_bound) = count of target`.
 
 ### 🔍 **Example**
-```java
+```python
 arr = [1, 3, 3, 5, 7]
-target = 3 → Output: 3 (first element > 3)
-target = 4 → Output: 3 (same as lower bound)
+target = 3  # → Output: 3 (first element > 3)
+target = 4  # → Output: 3 (same as lower bound)
 ```
 
-### 📌 **Java Code**
-```java
-public static int upperBound(int[] arr, int target) {
-    int left = 0, right = arr.length;
+### 📌 **Python Code**
+```python
+def upper_bound(arr: list[int], target: int) -> int:
+    left, right = 0, len(arr)
 
-    while (left < right) {
-        int mid = left + (right - left) / 2;
-        if (arr[mid] > target) right = mid; // Move left if mid is > target
-        else left = mid + 1; // Move right if mid is ≤ target
-    }
+    while left < right:
+        mid = left + (right - left) // 2
+        if arr[mid] > target:
+            right = mid  # Move left if mid is > target
+        else:
+            left = mid + 1  # Move right if mid is ≤ target
 
-    return left; // Returns first greater element
-}
+    return left  # Returns first greater element
+
+
+# Built-in equivalent:
+# from bisect import bisect_right
+# bisect_right(arr, target)
 ```
 
 📌 **Time Complexity:** `O(log N)`
@@ -130,42 +139,41 @@ public static int upperBound(int[] arr, int target) {
 - Useful in **counting occurrences** in sorted data.
 
 ### 🔍 **Example**
-```java
+```python
 arr = [1, 2, 2, 2, 3, 4]
-target = 2 → Output: [1, 3] (First at index 1, Last at index 3)
+target = 2  # → Output: [1, 3] (First at index 1, Last at index 3)
 ```
 
-### 📌 **Java Code**
-```java
-public static int firstOccurrence(int[] arr, int target) {
-    int left = 0, right = arr.length - 1, ans = -1;
+### 📌 **Python Code**
+```python
+def first_occurrence(arr: list[int], target: int) -> int:
+    left, right, ans = 0, len(arr) - 1, -1
 
-    while (left <= right) {
-        int mid = left + (right - left) / 2;
-        if (arr[mid] >= target) {
-            if (arr[mid] == target) ans = mid; // Found candidate
-            right = mid - 1; // Move left
-        } else {
-            left = mid + 1;
-        }
-    }
-    return ans;
-}
+    while left <= right:
+        mid = left + (right - left) // 2
+        if arr[mid] >= target:
+            if arr[mid] == target:
+                ans = mid  # Found candidate
+            right = mid - 1  # Move left
+        else:
+            left = mid + 1
 
-public static int lastOccurrence(int[] arr, int target) {
-    int left = 0, right = arr.length - 1, ans = -1;
+    return ans
 
-    while (left <= right) {
-        int mid = left + (right - left) / 2;
-        if (arr[mid] <= target) {
-            if (arr[mid] == target) ans = mid; // Found candidate
-            left = mid + 1; // Move right
-        } else {
-            right = mid - 1;
-        }
-    }
-    return ans;
-}
+
+def last_occurrence(arr: list[int], target: int) -> int:
+    left, right, ans = 0, len(arr) - 1, -1
+
+    while left <= right:
+        mid = left + (right - left) // 2
+        if arr[mid] <= target:
+            if arr[mid] == target:
+                ans = mid  # Found candidate
+            left = mid + 1  # Move right
+        else:
+            right = mid - 1
+
+    return ans
 ```
 
 📌 **Time Complexity:** `O(log N)`
@@ -179,31 +187,34 @@ public static int lastOccurrence(int[] arr, int target) {
 - Example: `[4, 5, 6, 7, 0, 1, 2]`
 
 ### 🔍 **Example**
-```java
+```python
 arr = [4, 5, 6, 7, 0, 1, 2]
-target = 0 → Output: 4
+target = 0  # → Output: 4
 ```
 
-### 📌 **Java Code**
-```java
-public static int searchRotated(int[] arr, int target) {
-    int left = 0, right = arr.length - 1;
+### 📌 **Python Code**
+```python
+def search_rotated(arr: list[int], target: int) -> int:
+    left, right = 0, len(arr) - 1
 
-    while (left <= right) {
-        int mid = left + (right - left) / 2;
+    while left <= right:
+        mid = left + (right - left) // 2
 
-        if (arr[mid] == target) return mid;
+        if arr[mid] == target:
+            return mid
 
-        if (arr[left] <= arr[mid]) { // Left half is sorted
-            if (arr[left] <= target && target < arr[mid]) right = mid - 1;
-            else left = mid + 1;
-        } else { // Right half is sorted
-            if (arr[mid] < target && target <= arr[right]) left = mid + 1;
-            else right = mid - 1;
-        }
-    }
-    return -1;
-}
+        if arr[left] <= arr[mid]:  # Left half is sorted
+            if arr[left] <= target < arr[mid]:
+                right = mid - 1
+            else:
+                left = mid + 1
+        else:  # Right half is sorted
+            if arr[mid] < target <= arr[right]:
+                left = mid + 1
+            else:
+                right = mid - 1
+
+    return -1
 ```
 
 📌 **Time Complexity:** `O(log N)`
@@ -219,38 +230,36 @@ public static int searchRotated(int[] arr, int target) {
 ### 🔍 **Example - Aggressive Cows**
 - Given stalls `[1, 2, 8, 4, 9]`, place `3` cows such that **minimum distance between cows is maximized**.
 
-### 📌 **Java Code**
-```java
-public static int aggressiveCows(int[] stalls, int cows) {
-    Arrays.sort(stalls);
-    int left = 1, right = stalls[stalls.length - 1] - stalls[0];
-    int ans = 0;
+### 📌 **Python Code**
+```python
+def aggressive_cows(stalls: list[int], cows: int) -> int:
+    stalls.sort()
+    left, right = 1, stalls[-1] - stalls[0]
+    ans = 0
 
-    while (left <= right) {
-        int mid = left + (right - left) / 2;
+    while left <= right:
+        mid = left + (right - left) // 2
 
-        if (canPlaceCows(stalls, cows, mid)) {
-            ans = mid; // Store max possible distance
-            left = mid + 1;
-        } else {
-            right = mid - 1;
-        }
-    }
-    return ans;
-}
+        if can_place_cows(stalls, cows, mid):
+            ans = mid  # Store max possible distance
+            left = mid + 1
+        else:
+            right = mid - 1
 
-private static boolean canPlaceCows(int[] stalls, int cows, int minDist) {
-    int count = 1, lastPos = stalls[0];
+    return ans
 
-    for (int i = 1; i < stalls.length; i++) {
-        if (stalls[i] - lastPos >= minDist) {
-            count++;
-            lastPos = stalls[i];
-            if (count == cows) return true;
-        }
-    }
-    return false;
-}
+
+def can_place_cows(stalls: list[int], cows: int, min_dist: int) -> bool:
+    count, last_pos = 1, stalls[0]
+
+    for i in range(1, len(stalls)):
+        if stalls[i] - last_pos >= min_dist:
+            count += 1
+            last_pos = stalls[i]
+            if count == cows:
+                return True
+
+    return False
 ```
 
 📌 **Time Complexity:** `O(N log N)`

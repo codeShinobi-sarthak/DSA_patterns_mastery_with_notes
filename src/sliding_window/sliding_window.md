@@ -6,9 +6,9 @@ Sliding Window is an **optimization technique** used for problems involving **ar
 
 ## 🛠 **How It Works**
 1. **Initialize a window (start and end pointers)**
-2. **Expand the window** by moving the end pointer (`right++`)
+2. **Expand the window** by moving the end pointer (`right += 1`)
 3. **Check the condition** (sum, count, etc.)
-4. If the condition is **violated**, **shrink the window** by moving the start pointer (`left++`)
+4. If the condition is **violated**, **shrink the window** by moving the start pointer (`left += 1`)
 5. Repeat until the array/string is fully processed
 
 ---
@@ -18,26 +18,21 @@ Sliding Window is an **optimization technique** used for problems involving **ar
 
 ### **🧠 Brute Force Approach (`O(n²)`)**
 Check all subarrays of size `K` and find the maximum sum.
-```java
-public class MaxSumSubarray {
-    public static int maxSumBruteForce(int[] arr, int K) {
-        int maxSum = Integer.MIN_VALUE;
-        for (int i = 0; i <= arr.length - K; i++) {
-            int sum = 0;
-            for (int j = i; j < i + K; j++) {
-                sum += arr[j];
-            }
-            maxSum = Math.max(maxSum, sum);
-        }
-        return maxSum;
-    }
+```python
+def max_sum_brute_force(arr: list[int], k: int) -> int:
+    max_sum = float("-inf")
+    for i in range(len(arr) - k + 1):
+        window_sum = 0
+        for j in range(i, i + k):
+            window_sum += arr[j]
+        max_sum = max(max_sum, window_sum)
+    return max_sum
 
-    public static void main(String[] args) {
-        int[] arr = {2, 1, 5, 1, 3, 2};
-        int K = 3;
-        System.out.println(maxSumBruteForce(arr, K)); // Output: 9
-    }
-}
+
+if __name__ == "__main__":
+    arr = [2, 1, 5, 1, 3, 2]
+    k = 3
+    print(max_sum_brute_force(arr, k))  # Output: 9
 ```
 🔴 **Issue:** This takes **O(n²)** time—too slow for large inputs.
 
@@ -45,33 +40,29 @@ public class MaxSumSubarray {
 
 ### **✅ Optimized Sliding Window Approach (`O(n)`)**
 - Maintain a **window of size K**
-- Add the new element (`right++`) and remove the old element (`left++`)
+- Add the new element (`right += 1`) and remove the old element (`left += 1`)
 
-```java
-public class SlidingWindowMaxSum {
-    public static int maxSumSlidingWindow(int[] arr, int K) {
-        int maxSum = 0, windowSum = 0;
-        int left = 0;
+```python
+def max_sum_sliding_window(arr: list[int], k: int) -> int:
+    max_sum = window_sum = 0
+    left = 0
 
-        for (int right = 0; right < arr.length; right++) {
-            windowSum += arr[right]; // Add new element
+    for right in range(len(arr)):
+        window_sum += arr[right]  # Add new element
 
-            // When we reach window size K, check max & slide window
-            if (right >= K - 1) {
-                maxSum = Math.max(maxSum, windowSum);
-                windowSum -= arr[left]; // Remove leftmost element
-                left++;
-            }
-        }
-        return maxSum;
-    }
+        # When we reach window size K, check max & slide window
+        if right >= k - 1:
+            max_sum = max(max_sum, window_sum)
+            window_sum -= arr[left]  # Remove leftmost element
+            left += 1
 
-    public static void main(String[] args) {
-        int[] arr = {2, 1, 5, 1, 3, 2};
-        int K = 3;
-        System.out.println(maxSumSlidingWindow(arr, K)); // Output: 9
-    }
-}
+    return max_sum
+
+
+if __name__ == "__main__":
+    arr = [2, 1, 5, 1, 3, 2]
+    k = 3
+    print(max_sum_sliding_window(arr, k))  # Output: 9
 ```
 ✅ **This Optimized to `O(n)`, much faster!**
 
@@ -104,39 +95,33 @@ Unlike fixed-size, here `the window can expand and shrink dynamically` based on 
 ---
 
 ### **🔥 Example: Smallest Subarray with Sum ≥ Target**
-> **Problem:** Given an array `arr` and an integer `targetSum`, find the **length of the smallest contiguous subarray** whose sum is **≥ targetSum**. If no such subarray exists, return `0`.
+> **Problem:** Given an array `arr` and an integer `target_sum`, find the **length of the smallest contiguous subarray** whose sum is **≥ target_sum**. If no such subarray exists, return `0`.
 
 
 ### **🧠 Brute Force Approach (`O(n²)`)**
 - Check `all subarrays` and find the smallest one meeting the condition.
 
-```java
-public class SmallestSubarrayBruteForce {
-    public static int minSubarrayLength(int[] arr, int targetSum) {
-        int n = nums.length;
-        int minLength = Integer.MAX_VALUE;
-        int start = 0, sum = 0;
+```python
+def min_subarray_length(arr: list[int], target_sum: int) -> int:
+    n = len(arr)
+    min_length = float("inf")
 
-        for (int end = 0; end < n; end++) {
-            sum += nums[end];
+    for start in range(n):
+        window_sum = 0
+        for end in range(start, n):
+            window_sum += arr[end]
 
-            // Shrink the window as much as possible while `sum >= target`
-            while (sum >= target) {
-                minLength = Math.min(minLength, end - start + 1);
-                sum -= nums[start];
-                start++;
-            }
-        }
+            if window_sum >= target_sum:
+                min_length = min(min_length, end - start + 1)
+                break  # a longer subarray from this start can't be better
 
-        return (minLength == Integer.MAX_VALUE) ? 0 : minLength;
-    }
+    return 0 if min_length == float("inf") else min_length
 
-    public static void main(String[] args) {
-        int[] arr = {2, 3, 1, 2, 4, 3};
-        int targetSum = 7;
-        System.out.println(minSubarrayLength(arr, targetSum)); // Output: 2
-    }
-}
+
+if __name__ == "__main__":
+    arr = [2, 3, 1, 2, 4, 3]
+    target_sum = 7
+    print(min_subarray_length(arr, target_sum))  # Output: 2
 ```
 🔴 **Problem:** Takes **O(n²)** time—too slow for large inputs.
 
@@ -144,34 +129,29 @@ public class SmallestSubarrayBruteForce {
 
 ### **✅ Optimized Sliding Window Approach (`O(n)`)**
 - **Expand window** by adding `right` pointer.
-- **Shrink window** when `sum ≥ targetSum`, updating `minLength`.
+- **Shrink window** when `sum ≥ target_sum`, updating `min_length`.
 - **Continue until the entire array is processed.**
 
-```java
-public class SmallestSubarraySlidingWindow {
-    public static int minSubarrayLength(int[] arr, int targetSum) {
-        int minLength = Integer.MAX_VALUE;
-        int sum = 0, left = 0;
+```python
+def min_subarray_length(arr: list[int], target_sum: int) -> int:
+    min_length = float("inf")
+    window_sum = left = 0
 
-        for (int right = 0; right < arr.length; right++) {
-            sum += arr[right]; // Expand window
+    for right in range(len(arr)):
+        window_sum += arr[right]  # Expand window
 
-            while (sum >= targetSum) { // Shrink window if condition met
-                minLength = Math.min(minLength, right - left + 1);
-                sum -= arr[left]; // Remove leftmost element
-                left++; // Move left forward
-            }
-        }
+        while window_sum >= target_sum:  # Shrink window if condition met
+            min_length = min(min_length, right - left + 1)
+            window_sum -= arr[left]  # Remove leftmost element
+            left += 1  # Move left forward
 
-        return (minLength == Integer.MAX_VALUE) ? 0 : minLength;
-    }
+    return 0 if min_length == float("inf") else min_length
 
-    public static void main(String[] args) {
-        int[] arr = {2, 3, 1, 2, 4, 3};
-        int targetSum = 7;
-        System.out.println(minSubarrayLength(arr, targetSum)); // Output: 2
-    }
-}
+
+if __name__ == "__main__":
+    arr = [2, 3, 1, 2, 4, 3]
+    target_sum = 7
+    print(min_subarray_length(arr, target_sum))  # Output: 2
 ```
 ✅ **Time Complexity:** `O(n)` (efficient!)
 

@@ -10,9 +10,9 @@
     * Backtrack naturally as the call stack unwinds.
 2. **Iterative DFS**:
 
-    * Simulate recursion with an explicit **Stack**.
+    * Simulate recursion with an explicit **stack** (a Python `list`).
     * Handy when recursion depth is a worry.
-3. **Visited Array**:
+3. **Visited List / Set**:
 
     * Prevent infinite loops by marking vertices.
 4. **Connected Components**:
@@ -21,94 +21,74 @@
 
 ---
 
-### 🌱 Java Implementation
+### 🌱 Python Implementation
 
-```java
-public class GraphDFS {
-    private final int V;
-    private List<List<Edge>> adjList;
+```python
+class GraphDFS:
+    def __init__(self, v: int):
+        self.v = v
+        self.adj_list = [[] for _ in range(v)]
 
-    public GraphDFS(int V) {
-        this.V = V;
-        adjList = new ArrayList<>();
-        for (int i = 0; i < V; i++) {
-            adjList.add(new ArrayList<>());
-        }
-    }
+    def add_edge(self, u: int, v: int) -> None:
+        self.adj_list[u].append(v)
+        self.adj_list[v].append(u)  # remove for directed
 
-    public void addEdge(int u, int v) {
-        adjList.get(u).add(new Edge(u, v));
-        adjList.get(v).add(new Edge(v, u));  // remove for directed
-    }
+    # Recursive DFS
+    def dfs_recursive(self, u: int, visited: list[bool]) -> None:
+        visited[u] = True
+        print(u, end=" ")
+        for v in self.adj_list[u]:
+            if not visited[v]:
+                self.dfs_recursive(v, visited)
 
-    // Recursive DFS
-    private void dfsRecursive(int u, boolean[] visited) {
-        visited[u] = true;
-        System.out.print(u + " ");
-        for (Edge e : adjList.get(u)) {
-            if (!visited[e.to]) {
-                dfsRecursive(e.to, visited);
-            }
-        }
-    }
+    # Iterative DFS
+    def dfs_iterative(self, start: int) -> None:
+        visited = [False] * self.v
+        stack = [start]
 
-    // Iterative DFS
-    private void dfsIterative(int start) {
-        boolean[] visited = new boolean[V];
-        Stack<Integer> stack = new Stack<>();
-        stack.push(start);
+        while stack:
+            u = stack.pop()
+            if not visited[u]:
+                visited[u] = True
+                print(u, end=" ")
+                # Push neighbors (in reverse order to match recursive)
+                for v in reversed(self.adj_list[u]):
+                    if not visited[v]:
+                        stack.append(v)
 
-        while (!stack.isEmpty()) {
-            int u = stack.pop();
-            if (!visited[u]) {
-                visited[u] = true;
-                System.out.print(u + " ");
-                // Push neighbors (in reverse order to match recursive)
-                for (int i = adjList.get(u).size() - 1; i >= 0; i--) {
-                    int v = adjList.get(u).get(i).to;
-                    if (!visited[v]) {
-                        stack.push(v);
-                    }
-                }
-            }
-        }
-    }
+    # Count connected components
+    def count_components(self) -> int:
+        visited = [False] * self.v
+        count = 0
+        for i in range(self.v):
+            if not visited[i]:
+                count += 1
+                print(f"Component {count}: ", end="")
+                self.dfs_recursive(i, visited)
+                print()
+        return count
 
-    // Count connected components
-    public int countComponents() {
-        boolean[] visited = new boolean[V];
-        int count = 0;
-        for (int i = 0; i < V; i++) {
-            if (!visited[i]) {
-                System.out.print("Component " + (++count) + ": ");
-                dfsRecursive(i, visited);
-                System.out.println();
-            }
-        }
-        return count;
-    }
 
-    // Demo
-    public static void main(String[] args) {
-        GraphDFS g = new GraphDFS(6);
-        int[][] edges = {
-            {0, 1}, {0, 2}, {1, 3},
-            {2, 3}, {4, 5}
-        };
-        for (int[] e : edges) g.addEdge(e[0], e[1]);
+# Demo
+if __name__ == "__main__":
+    g = GraphDFS(6)
+    edges = [
+        (0, 1), (0, 2), (1, 3),
+        (2, 3), (4, 5),
+    ]
+    for u, v in edges:
+        g.add_edge(u, v)
 
-        System.out.print("Recursive DFS from 0: ");
-        g.dfsRecursive(0, new boolean[g.V]);
-        System.out.println();
+    print("Recursive DFS from 0: ", end="")
+    g.dfs_recursive(0, [False] * g.v)
+    print()
 
-        System.out.print("Iterative DFS from 0: ");
-        g.dfsIterative(0);
-        System.out.println("\n");
+    print("Iterative DFS from 0: ", end="")
+    g.dfs_iterative(0)
+    print("\n")
 
-        int comps = g.countComponents();
-        System.out.println("Total components: " + comps);
-    }
-}
+    comps = g.count_components()
+    print("Total components:", comps)
 ```
 
 ---
@@ -146,7 +126,7 @@ Imagine dropping a pebble in a still pond. Ripples spread evenly in all directio
 1. **Initialize**
 
     * Mark all vertices as unvisited.
-    * Prepare an empty **queue**.
+    * Prepare an empty **queue** (`collections.deque`).
 2. **Start Point**
 
     * Choose a source node; mark it visited and enqueue it.

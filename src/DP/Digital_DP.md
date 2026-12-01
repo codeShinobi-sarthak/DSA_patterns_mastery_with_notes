@@ -31,8 +31,8 @@ Because we **deal with digits one by one**, just like you do in recursive digit-
 
 Here’s the classic DP state breakdown:
 
-```java
-dp[pos][tight][someOtherFlag]
+```python
+dp[pos][tight][some_other_flag]
 ```
 
 #### 🧩 1. `pos`:
@@ -44,7 +44,7 @@ Whether the number formed **so far** is still equal to the prefix of the origina
 - If `tight = 1`: We're still bound by the original number.
 - If `tight = 0`: We can use any digit from 0–9 now.
 
-#### 🧩 3. `otherFlag(s)`:
+#### 🧩 3. `other_flag(s)`:
 Any other condition — like "has even sum", "has no repeated digits", etc.
 
 ---
@@ -75,17 +75,17 @@ Any other condition — like "has even sum", "has no repeated digits", etc.
 
 ### 💡 Bonus: It's usually used with **memoization** + **recursion**.
 
-```java
-int dp[pos][tight][someOtherFlag];
+```python
+dp[(pos, tight, some_other_flag)]  # one cached answer per state
 ```
 
-You can use HashMap or full arrays depending on constraints.
+You can use a dictionary (or `functools.cache`) or full lists depending on constraints.
 
 ---
 
 ### 👀 Want a Real Example?
 
-I can walk you through a classic problem with full Java code and visualization — like:
+I can walk you through a classic problem with full Python code and visualization — like:
 
 > "Count how many numbers between `1` and `N` do **not** contain the digit `4`."
  
@@ -93,7 +93,7 @@ we’ll do it together. 💪
 
 ---
 
-😎 Let's go step-by-step with a classic Digital DP problem — in **Java**, of course — and I’ll walk you through the **template**, **code**, and **visualization**.
+😎 Let's go step-by-step with a classic Digital DP problem — in **Python**, of course — and I’ll walk you through the **template**, **code**, and **visualization**.
 
 ---
 
@@ -119,7 +119,7 @@ We'll use **Digital DP** to count valid numbers ≤ N, digit by digit, and **avo
 We convert `N` to a string (so we can access digit-by-digit).
 
 ### 2️⃣ Define our DP state:
-```java
+```python
 dp[pos][tight]
 ```
 
@@ -182,7 +182,7 @@ Every recursive function will answer this:
 
 So, we define:
 
-```java
+```python
 helper(pos, tight)
 ```
 
@@ -195,8 +195,9 @@ helper(pos, tight)
 
 If we reached the end of the number (no more digits to process), we successfully built a valid number.
 
-```java
-if (pos == num.length()) return 1;
+```python
+if pos == len(num_str):
+    return 1
 ```
 
 ---
@@ -205,64 +206,49 @@ if (pos == num.length()) return 1;
 
 From `0` to `9`, **but skip 4**.
 
-Also, if `tight == 1`, we can’t go above the current digit of `N`.  
-If `tight == 0`, we can freely use `0` to `9`.
+Also, if `tight` is `True` (1), we can’t go above the current digit of `N`.  
+If `tight` is `False` (0), we can freely use `0` to `9`.
 
 ---
 
-## 🧾 Simplified Java Code (With Logs)
+## 🧾 Simplified Python Code (With Logs)
+
+> 🐍 `@cache` from `functools` does the job of the `dp` table: no need to create it or fill it with `-1`.
 
 Here’s the code again, with comments and print statements so you can follow what’s going on:
 
-```java
-public class DigitalDPDemo {
+```python
+from functools import cache
 
-    static String numStr;
-    static int[][] dp;
 
-    public static void main(String[] args) {
-        int N = 100;
-        System.out.println("Answer: " + countNumbersWithout4(N));
-    }
+def count_numbers_without_4(n: int) -> int:
+    num_str = str(n)  # Convert number to string
 
-    static int countNumbersWithout4(int N) {
-        numStr = Integer.toString(N);  // Convert number to string
-        int len = numStr.length();
-        dp = new int[len][2]; // dp[pos][tight] — only 2 values for tight (0 or 1)
+    @cache  # memoizes results by (pos, tight)
+    def helper(pos: int, tight: bool) -> int:
+        if pos == len(num_str):
+            return 1  # Valid number formed
 
-        // Fill dp with -1
-        for (int i = 0; i < len; i++) {
-            Arrays.fill(dp[i], -1);
-        }
+        limit = int(num_str[pos]) if tight else 9
 
-        return helper(0, 1); // Start from first digit with tight = 1
-    }
+        res = 0
 
-    static int helper(int pos, int tight) {
-        if (pos == numStr.length()) {
-            return 1; // Valid number formed
-        }
+        for digit in range(limit + 1):
+            if digit == 4:
+                continue  # Skip 4s ❌
 
-        if (dp[pos][tight] != -1) {
-            return dp[pos][tight];
-        }
+            new_tight = tight and digit == limit
 
-        int limit = (tight == 1) ? numStr.charAt(pos) - '0' : 9;
+            res += helper(pos + 1, new_tight)
 
-        int res = 0;
+        return res
 
-        for (int digit = 0; digit <= limit; digit++) {
-            if (digit == 4) continue; // Skip 4s ❌
+    return helper(0, True)  # Start from first digit with tight = True
 
-            int newTight = (tight == 1 && digit == limit) ? 1 : 0;
 
-            res += helper(pos + 1, newTight);
-        }
-
-        dp[pos][tight] = res;
-        return res;
-    }
-}
+if __name__ == "__main__":
+    n = 100
+    print("Answer:", count_numbers_without_4(n))
 ```
 
 ---

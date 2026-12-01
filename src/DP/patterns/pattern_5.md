@@ -34,29 +34,27 @@ Let’s define `dp[i][w]` = max value with items `0 to i` and capacity `w`
 
 So,
 
-```java
-dp[i][w] = max(dp[i-1][w], values[i] + dp[i-1][w - weights[i]])
+```python
+dp[i][w] = max(dp[i - 1][w], values[i] + dp[i - 1][w - weights[i]])
 ```
 
 ---
 
-### 💻 Java Code – 0/1 Knapsack
+### 💻 Python Code – 0/1 Knapsack
 
-```java
-public int knapsack(int[] weights, int[] values, int W) {
-    int n = weights.length;
-    int[][] dp = new int[n+1][W+1];
+```python
+def knapsack(weights: list[int], values: list[int], W: int) -> int:
+    n = len(weights)
+    dp = [[0] * (W + 1) for _ in range(n + 1)]
 
-    for (int i = 1; i <= n; i++) {
-        for (int w = 0; w <= W; w++) {
-            if (weights[i-1] <= w)
-                dp[i][w] = Math.max(dp[i-1][w], values[i-1] + dp[i-1][w - weights[i-1]]);
-            else
-                dp[i][w] = dp[i-1][w];
-        }
-    }
-    return dp[n][W];
-}
+    for i in range(1, n + 1):
+        for w in range(W + 1):
+            if weights[i - 1] <= w:
+                dp[i][w] = max(dp[i - 1][w], values[i - 1] + dp[i - 1][w - weights[i - 1]])
+            else:
+                dp[i][w] = dp[i - 1][w]
+
+    return dp[n][W]
 ```
 
 ---
@@ -79,19 +77,17 @@ public int knapsack(int[] weights, int[] values, int W) {
 
 We only use the previous row, so we can optimize space:
 
-```java
-int[] prev = new int[W+1];
-int[] curr = new int[W+1];
+```python
+prev = [0] * (W + 1)
+curr = [0] * (W + 1)
 
-for (int i = 1; i <= n; i++) {
-    for (int w = 0; w <= W; w++) {
-        if (weights[i-1] <= w)
-            curr[w] = Math.max(prev[w], values[i-1] + prev[w - weights[i-1]]);
-        else
-            curr[w] = prev[w];
-    }
-    prev = curr.clone();
-}
+for i in range(1, n + 1):
+    for w in range(W + 1):
+        if weights[i - 1] <= w:
+            curr[w] = max(prev[w], values[i - 1] + prev[w - weights[i - 1]])
+        else:
+            curr[w] = prev[w]
+    prev = curr.copy()
 ```
 
 ---

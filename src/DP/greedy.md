@@ -53,26 +53,30 @@ This makes greedy algorithms elegant and efficient—but only under the right co
 
 ---
 
-### 📚 Example: Fractional Knapsack in Java
+### 📚 Example: Fractional Knapsack in Python
 
 This classic problem demonstrates the power and elegance of a greedy approach.
 
-```java
-class Item {
-    int value, weight;
-}
+```python
+from dataclasses import dataclass
 
-public double fractionalKnapsack(int W, Item[] items) {
-    Arrays.sort(items, (a, b) -> b.value * a.weight - a.value * b.weight);
-    double maxVal = 0;
-    for (Item it : items) {
-        if (W == 0) break;
-        int take = Math.min(it.weight, W);
-        maxVal += take * ((double) it.value / it.weight);
-        W -= take;
-    }
-    return maxVal;
-}
+
+@dataclass
+class Item:
+    value: int
+    weight: int
+
+
+def fractional_knapsack(capacity: int, items: list[Item]) -> float:
+    items = sorted(items, key=lambda it: it.value / it.weight, reverse=True)
+    max_val = 0.0
+    for it in items:
+        if capacity == 0:
+            break
+        take = min(it.weight, capacity)
+        max_val += take * (it.value / it.weight)
+        capacity -= take
+    return max_val
 ```
 
 This implementation sorts items by their value-to-weight ratio and greedily takes as much of the highest ratio item as possible, reducing capacity with each selection.
@@ -101,7 +105,7 @@ This visual illustrates the sequential and greedy nature of selection.
     * Empty inputs (`[]`)
     * Single-element arrays
     * Very large or very small weights/values
-* 🧮 **Floating-Point Precision:** In problems like fractional knapsack, be mindful of precision errors with doubles.
+* 🧮 **Floating-Point Precision:** In problems like fractional knapsack, be mindful of precision errors with floats (`fractions.Fraction` gives exact ratios).
 * 🔍 **Look for Hints in Problem Constraints:** Greedy solutions often emerge when constraints allow for sorting or comparisons based on single metrics.
 
 ---

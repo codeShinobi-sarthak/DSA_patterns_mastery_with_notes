@@ -11,24 +11,24 @@ d) Call and return
 **Q2.** What happens if a recursive function doesn't have a base case?  
 a) It returns 0  
 b) It runs once  
-c) It causes a StackOverflowError  
+c) It causes a RecursionError  
 d) It prints nothing
 
 ---
 
 **Q3.** In the factorial example, what is the base case?
 
-```java
-int factorial(int n) {
-    if (n == 0) return 1;
-    return n * factorial(n - 1);
-}
+```python
+def factorial(n):
+    if n == 0:
+        return 1
+    return n * factorial(n - 1)
 ```
 
 a) `n == 1`  
-b) `return n * factorial(n - 1);`  
-c) `if (n == 0) return 1;`  
-d) `return 1;`
+b) `return n * factorial(n - 1)`  
+c) `if n == 0: return 1`  
+d) `return 1`
 
 ---
 
@@ -42,13 +42,14 @@ d) Linked List
 
 **Q5.** What will be printed by the following code?
 
-```java
-void mystery(int n) {
-    if (n == 0) return;
-    mystery(n - 1);
-    System.out.print(n + " ");
-}
-mystery(3);
+```python
+def mystery(n):
+    if n == 0:
+        return
+    mystery(n - 1)
+    print(n, end=" ")
+
+mystery(3)
 ```
 
 a) `3 2 1`  

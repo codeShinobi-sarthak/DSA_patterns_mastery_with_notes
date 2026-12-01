@@ -52,32 +52,29 @@ Check all `j` from `0 to i`:
 
 Base:
 
-```java
-dp[i] = 0 if s[0..i] is palindrome
+```python
+dp[i] = 0  # if s[0..i] is a palindrome
 ```
 
 ---
 
-### 💻 Java Code (Optimized)
+### 💻 Python Code (Optimized)
 
-```java
-public int minCut(String s) {
-    int n = s.length();
-    int[] dp = new int[n];
-    boolean[][] isPal = new boolean[n][n];
+```python
+def min_cut(s: str) -> int:
+    n = len(s)
+    dp = [0] * n
+    is_pal = [[False] * n for _ in range(n)]
 
-    for (int i = 0; i < n; i++) {
-        int minCut = i;
-        for (int j = 0; j <= i; j++) {
-            if (s.charAt(i) == s.charAt(j) && (i - j <= 2 || isPal[j + 1][i - 1])) {
-                isPal[j][i] = true;
-                minCut = (j == 0) ? 0 : Math.min(minCut, dp[j - 1] + 1);
-            }
-        }
-        dp[i] = minCut;
-    }
-    return dp[n - 1];
-}
+    for i in range(n):
+        best = i
+        for j in range(i + 1):
+            if s[i] == s[j] and (i - j <= 2 or is_pal[j + 1][i - 1]):
+                is_pal[j][i] = True
+                best = 0 if j == 0 else min(best, dp[j - 1] + 1)
+        dp[i] = best
+
+    return dp[n - 1]
 ```
 
 ---
@@ -108,7 +105,7 @@ Each cell holds the result for `s[i..j]`, and you try all possible `k` partition
 | -------------------------- | -------------------------------------- |
 | Try every partition        | for `k = i to j-1`                     |
 | Use sub-results            | Combine `dp[i][k]` & `dp[k+1][j]`      |
-| Palindrome check?          | Precompute using `isPal[][]`           |
+| Palindrome check?          | Precompute using `is_pal[][]`          |
 | Works for math and strings | Cutting problems, boolean strings, etc |
 
 ---

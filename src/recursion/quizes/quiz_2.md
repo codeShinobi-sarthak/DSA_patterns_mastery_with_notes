@@ -9,15 +9,15 @@
 
 ### 🧩 Q1: What will this print?
 
-```java
-void mystery(int[] arr, int index) {
-    if (index == arr.length) return;
-    mystery(arr, index + 1);
-    System.out.print(arr[index] + " ");
-}
+```python
+def mystery(arr, index):
+    if index == len(arr):
+        return
+    mystery(arr, index + 1)
+    print(arr[index], end=" ")
 
-int[] arr = {10, 20, 30};
-mystery(arr, 0);
+arr = [10, 20, 30]
+mystery(arr, 0)
 ```
 
 > A. 10 20 30  
@@ -29,27 +29,26 @@ mystery(arr, 0);
 
 ### 🧩 Q2: What's the base case for checking if an array is sorted?
 
-```java
-boolean isSorted(int[] arr, int index) {
-    // ??? base case
-    return arr[index] < arr[index + 1] && isSorted(arr, index + 1);
-}
+```python
+def is_sorted(arr, index):
+    # ??? base case
+    return arr[index] < arr[index + 1] and is_sorted(arr, index + 1)
 ```
 
-> A. `index == arr.length`  
+> A. `index == len(arr)`  
 > B. `index == 0`  
-> C. `index == arr.length - 1`  
-> D. `index == arr.length - 2`
+> C. `index == len(arr) - 1`  
+> D. `index == len(arr) - 2`
 
 ---
 
 ### 🧩 Q3: What’s the result of this function for `reverse("abc")`?
 
-```java
-String reverse(String str) {
-    if (str.length() == 0) return "";
-    return reverse(str.substring(1)) + str.charAt(0);
-}
+```python
+def reverse(text):
+    if len(text) == 0:
+        return ""
+    return reverse(text[1:]) + text[0]
 ```
 
 > A. "abc"  
@@ -62,39 +61,39 @@ String reverse(String str) {
 ### 🧩 Q4: Which function is best for finding all indices of `target` in array?
 
 > A.
-```java
-int findIndex(int[] arr, int index, int target)
+```python
+def find_index(arr, index, target) -> int: ...
 ```
 
 > B.
-```java
-void findAll(int[] arr, int index, int target, List<Integer> result)
+```python
+def find_all(arr, index, target, result: list) -> None: ...
 ```
 
 > C.
-```java
-int findAll(int[] arr, int target)
+```python
+def find_all(arr, target) -> int: ...
 ```
 
 > D.
-```java
-boolean hasIndex(int[] arr, int target)
+```python
+def has_index(arr, target) -> bool: ...
 ```
 
 ---
 
 ### 🧩 Q5: What’s the output of this?
 
-```java
-boolean isPalindrome(String s, int start, int end) {
-    if (start >= end) return true;
-    return s.charAt(start) == s.charAt(end) && isPalindrome(s, start + 1, end - 1);
-}
+```python
+def is_palindrome(s, start, end):
+    if start >= end:
+        return True
+    return s[start] == s[end] and is_palindrome(s, start + 1, end - 1)
 
-System.out.println(isPalindrome("madam", 0, 4));
+print(is_palindrome("madam", 0, 4))
 ```
 
-> A. false  
-> B. true  
+> A. False  
+> B. True  
 > C. Error  
 > D. infinite recursion

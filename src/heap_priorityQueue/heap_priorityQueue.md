@@ -51,51 +51,38 @@
 - Use a **Min Heap** to always expand the nearest unvisited node first.
 - **Complexity**: O((V + E) log V)
 
-## 6. Java Implementation
-### 🔹 Min Heap Using PriorityQueue
-```java
-import java.util.PriorityQueue;
+## 6. Python Implementation
+### 🔹 Min Heap Using `heapq`
+```python
+import heapq
 
-public class MinHeapExample {
-    public static void main(String[] args) {
-        PriorityQueue<Integer> minHeap = new PriorityQueue<>();
-        minHeap.add(10);
-        minHeap.add(4);
-        minHeap.add(15);
-        minHeap.add(1);
-        
-        while (!minHeap.isEmpty()) {
-            System.out.print(minHeap.poll() + " "); // Output: 1 4 10 15
-        }
-    }
-}
+min_heap = []
+heapq.heappush(min_heap, 10)
+heapq.heappush(min_heap, 4)
+heapq.heappush(min_heap, 15)
+heapq.heappush(min_heap, 1)
+
+while min_heap:
+    print(heapq.heappop(min_heap), end=" ")  # Output: 1 4 10 15
 ```
 
-### 🔹 Max Heap Using PriorityQueue
-```java
-import java.util.Collections;
-import java.util.PriorityQueue;
+### 🔹 Max Heap Using `heapq` (Negated Values)
+```python
+import heapq
 
-public class MaxHeapExample {
-    public static void main(String[] args) {
-        PriorityQueue<Integer> maxHeap = new PriorityQueue<>(Collections.reverseOrder());
-        maxHeap.add(10);
-        maxHeap.add(4);
-        maxHeap.add(15);
-        maxHeap.add(1);
-        
-        while (!maxHeap.isEmpty()) {
-            System.out.print(maxHeap.poll() + " "); // Output: 15 10 4 1
-        }
-    }
-}
+max_heap = []
+for value in (10, 4, 15, 1):
+    heapq.heappush(max_heap, -value)  # store negatives: heapq is a min heap
+
+while max_heap:
+    print(-heapq.heappop(max_heap), end=" ")  # Output: 15 10 4 1
 ```
 
 ## 7. Best Practices & Optimization
-✅ Use **PriorityQueue** in Java for built-in heap functionality.  
-✅ Use **Collections.reverseOrder()** for a max heap in Java.  
-✅ For **custom objects**, override `Comparator` or implement `Comparable`.  
-✅ Use **Heapify (O(N))** instead of inserting elements one by one (O(N log N)).
+✅ Use **`heapq`** in Python for built-in heap functionality (`queue.PriorityQueue` is only needed for thread safety).  
+✅ **Negate values** for a max heap in Python.  
+✅ For **custom objects**, push tuples like `(priority, tie_breaker, item)` or define `__lt__`.  
+✅ Use **`heapq.heapify` (O(N))** instead of inserting elements one by one (O(N log N)).
 
 ---
 This covers the **Heap & Priority Queue** pattern in depth! 🚀 Next, we can explore **Heap variations**, **real-world use cases**, or solve more problems. Let me know what you’d like to focus on next!

@@ -50,32 +50,26 @@ Output: [5, 5, 6, -1, 3, -1]
 🔹 **Explanation:**  
 For each element, find the next greater element on the right. If none exists, return `-1`.
 
-🔹 **Java Solution:**
+🔹 **Python Solution:**
 
-```java
-import java.util.*;
+```python
+def next_greater_element(nums: list[int]) -> list[int]:
+    n = len(nums)
+    res = [-1] * n
+    stack = []
 
-public class NextGreaterElement {
-    public static int[] nextGreaterElement(int[] nums) {
-        int n = nums.length;
-        int[] res = new int[n];
-        Stack<Integer> stack = new Stack<>();
+    for i in range(n - 1, -1, -1):  # Traverse from right to left
+        while stack and stack[-1] <= nums[i]:
+            stack.pop()  # Remove smaller elements
+        res[i] = stack[-1] if stack else -1  # Store the next greater element
+        stack.append(nums[i])  # Push the current element to the stack
 
-        for (int i = n - 1; i >= 0; i--) {  // Traverse from right to left
-            while (!stack.isEmpty() && stack.peek() <= nums[i]) {
-                stack.pop();  // Remove smaller elements
-            }
-            res[i] = stack.isEmpty() ? -1 : stack.peek(); // Store the next greater element
-            stack.push(nums[i]);  // Push the current element to the stack
-        }
-        return res;
-    }
+    return res
 
-    public static void main(String[] args) {
-        int[] nums = {2, 1, 5, 6, 2, 3};
-        System.out.println(Arrays.toString(nextGreaterElement(nums)));
-    }
-}
+
+if __name__ == "__main__":
+    nums = [2, 1, 5, 6, 2, 3]
+    print(next_greater_element(nums))
 ```
 
 ✅ **Time Complexity:** **O(n)** (Each element is pushed and popped at most once)  
@@ -96,30 +90,26 @@ Input:  [4, 5, 2, 10, 8]
 Output: [2, 2, -1, 8, -1]
 ```
 
-🔹 **Java Solution:**
+🔹 **Python Solution:**
 
-```java
-public class NextSmallerElement {
-    public static int[] nextSmallerElement(int[] nums) {
-        int n = nums.length;
-        int[] res = new int[n];
-        Stack<Integer> stack = new Stack<>();
+```python
+def next_smaller_element(nums: list[int]) -> list[int]:
+    n = len(nums)
+    res = [-1] * n
+    stack = []
 
-        for (int i = n - 1; i >= 0; i--) {
-            while (!stack.isEmpty() && stack.peek() >= nums[i]) {
-                stack.pop();
-            }
-            res[i] = stack.isEmpty() ? -1 : stack.peek();
-            stack.push(nums[i]);
-        }
-        return res;
-    }
+    for i in range(n - 1, -1, -1):
+        while stack and stack[-1] >= nums[i]:
+            stack.pop()
+        res[i] = stack[-1] if stack else -1
+        stack.append(nums[i])
 
-    public static void main(String[] args) {
-        int[] nums = {4, 5, 2, 10, 8};
-        System.out.println(Arrays.toString(nextSmallerElement(nums)));
-    }
-}
+    return res
+
+
+if __name__ == "__main__":
+    nums = [4, 5, 2, 10, 8]
+    print(next_smaller_element(nums))
 ```
 
 ✅ **Time Complexity:** **O(n)**  

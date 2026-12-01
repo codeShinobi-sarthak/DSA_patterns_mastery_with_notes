@@ -12,16 +12,15 @@
 You explore possible solutions using recursion, **undo** the step (backtrack) when the current path fails, and **try other paths**.
 
 > 🧩 Classic structure:
-```java
-void backtrack(...) {
-    if (solution found) return;
+```python
+def backtrack(...):
+    if solution_found:
+        return
 
-    for (choices) {
+    for choice in choices:
         make choice
-        backtrack
-        undo choice // 🔙 backtrack step
-    }
-}
+        backtrack(...)
+        undo choice  # 🔙 backtrack step
 ```
 
 ---
@@ -32,40 +31,36 @@ void backtrack(...) {
 📦 Input: `[1, 2, 3]`  
 🎯 Output: `[[], [1], [2], [1,2], [3], [1,3], [2,3], [1,2,3]]`
 
-```java
-void subsets(int[] nums, int index, List<Integer> current, List<List<Integer>> result) {
-    if (index == nums.length) {
-        result.add(new ArrayList<>(current));
-        return;
-    }
+```python
+def subsets(nums: list[int], index: int, current: list[int], result: list[list[int]]) -> None:
+    if index == len(nums):
+        result.append(current.copy())
+        return
 
-    // include
-    current.add(nums[index]);
-    subsets(nums, index + 1, current, result);
+    # include
+    current.append(nums[index])
+    subsets(nums, index + 1, current, result)
 
-    // exclude (Backtrack part)
-    current.remove(current.size() - 1);
-    subsets(nums, index + 1, current, result);
-}
+    # exclude (Backtrack part)
+    current.pop()
+    subsets(nums, index + 1, current, result)
 ```
 
 ---
 
 ### 🧩 2. Subset Sum (Find all subset sums)
 
-```java
-void subsetSums(int[] arr, int i, int sum, List<Integer> result) {
-    if (i == arr.length) {
-        result.add(sum);
-        return;
-    }
+```python
+def subset_sums(arr: list[int], i: int, total: int, result: list[int]) -> None:
+    if i == len(arr):
+        result.append(total)
+        return
 
-    // include
-    subsetSums(arr, i + 1, sum + arr[i], result);
+    # include
+    subset_sums(arr, i + 1, total + arr[i], result)
 
-    // exclude
-    subsetSums(arr, i + 1, sum, result);
-}
+    # exclude
+    subset_sums(arr, i + 1, total, result)
 ```
 
 ---
@@ -75,21 +70,18 @@ void subsetSums(int[] arr, int i, int sum, List<Integer> result) {
 📦 Input: `[1,2,3]`  
 🎯 Output: `[1,2,3], [1,3,2], [2,1,3]...`
 
-```java
-void permute(int[] nums, int index, List<List<Integer>> result) {
-    if (index == nums.length) {
-        List<Integer> perm = new ArrayList<>();
-        for (int num : nums) perm.add(num);
-        result.add(perm);
-        return;
-    }
+```python
+def permute(nums: list[int], index: int, result: list[list[int]]) -> None:
+    if index == len(nums):
+        result.append(nums.copy())
+        return
 
-    for (int i = index; i < nums.length; i++) {
-        swap(nums, index, i);
-        permute(nums, index + 1, result);
-        swap(nums, index, i); // backtrack
-    }
-}
+    for i in range(index, len(nums)):
+        nums[index], nums[i] = nums[i], nums[index]
+        permute(nums, index + 1, result)
+        nums[index], nums[i] = nums[i], nums[index]  # backtrack
+
+# Built-in alternative: itertools.permutations(nums)
 ```
 
 ---
@@ -99,22 +91,18 @@ void permute(int[] nums, int index, List<List<Integer>> result) {
 📦 Input: `"aab"`  
 🎯 Output: `[["a", "a", "b"], ["aa", "b"]]`
 
-```java
-void partition(String s, int start, List<String> path, List<List<String>> result) {
-    if (start == s.length()) {
-        result.add(new ArrayList<>(path));
-        return;
-    }
+```python
+def partition(s: str, start: int, path: list[str], result: list[list[str]]) -> None:
+    if start == len(s):
+        result.append(path.copy())
+        return
 
-    for (int end = start; end < s.length(); end++) {
-        String substr = s.substring(start, end + 1);
-        if (isPalindrome(substr)) {
-            path.add(substr);
-            partition(s, end + 1, path, result);
-            path.remove(path.size() - 1);
-        }
-    }
-}
+    for end in range(start, len(s)):
+        substr = s[start:end + 1]
+        if substr == substr[::-1]:  # palindrome check
+            path.append(substr)
+            partition(s, end + 1, path, result)
+            path.pop()
 ```
 
 ---

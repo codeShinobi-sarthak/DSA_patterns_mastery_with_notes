@@ -36,28 +36,28 @@ The **Two Pointers** technique is an optimization strategy where you use two poi
 3. If the sum is **too small**, move `left` forward to increase it.
 4. If the sum is **too large**, move `right` backward to decrease it.
 
-```java
-public class TwoSumSorted {
-    public static int[] twoSum(int[] arr, int target) {
-        int left = 0, right = arr.length - 1;
+```python
+def two_sum(arr: list[int], target: int) -> list[int]:
+    left, right = 0, len(arr) - 1
 
-        while (left < right) {
-            int sum = arr[left] + arr[right];
+    while left < right:
+        total = arr[left] + arr[right]
 
-            if (sum == target) return new int[]{left, right};
-            else if (sum < target) left++;  // Need a bigger sum
-            else right--; // Need a smaller sum
-        }
-        return new int[]{-1, -1}; // No pair found
-    }
+        if total == target:
+            return [left, right]
+        elif total < target:
+            left += 1   # Need a bigger sum
+        else:
+            right -= 1  # Need a smaller sum
 
-    public static void main(String[] args) {
-        int[] arr = {1, 2, 3, 4, 6};
-        int target = 6;
-        int[] result = twoSum(arr, target);
-        System.out.println(Arrays.toString(result)); // Output: [1, 3] (2 + 4 = 6)
-    }
-}
+    return [-1, -1]  # No pair found
+
+
+if __name__ == "__main__":
+    arr = [1, 2, 3, 4, 6]
+    target = 6
+    result = two_sum(arr, target)
+    print(result)  # Output: [1, 3] (2 + 4 = 6)
 ```
 ✅ **Time Complexity:** `O(n)` (Single pass, no nested loops!)  
 ✅ **Space Complexity:** `O(1)` (In-place, no extra space needed)
@@ -72,28 +72,25 @@ public class TwoSumSorted {
 2. Use **another pointer (`j`) to scan the array**.
 3. Whenever a **new unique element** is found, place it in the correct position.
 
-```java
-public class RemoveDuplicates {
-    public static int removeDuplicates(int[] arr) {
-        if (arr.length == 0) return 0;
+```python
+def remove_duplicates(arr: list[int]) -> int:
+    if not arr:
+        return 0
 
-        int i = 0; // Pointer for unique elements
+    i = 0  # Pointer for unique elements
 
-        for (int j = 1; j < arr.length; j++) {
-            if (arr[j] != arr[i]) {
-                i++; // Move to the next position
-                arr[i] = arr[j]; // Place the new unique element
-            }
-        }
-        return i + 1; // New array length
-    }
+    for j in range(1, len(arr)):
+        if arr[j] != arr[i]:
+            i += 1  # Move to the next position
+            arr[i] = arr[j]  # Place the new unique element
 
-    public static void main(String[] args) {
-        int[] arr = {1, 1, 2, 2, 3, 4, 4, 5};
-        int newLength = removeDuplicates(arr);
-        System.out.println(newLength); // Output: 5 (Unique elements: {1,2,3,4,5})
-    }
-}
+    return i + 1  # New array length
+
+
+if __name__ == "__main__":
+    arr = [1, 1, 2, 2, 3, 4, 4, 5]
+    new_length = remove_duplicates(arr)
+    print(new_length)  # Output: 5 (Unique elements: {1,2,3,4,5})
 ```
 ✅ **Time Complexity:** `O(n)` (Single pass)  
 ✅ **Space Complexity:** `O(1)` (Modified in-place)

@@ -4,18 +4,21 @@
 
 ---
 
+> 🐍 The snippets assume a `TreeNode` class (`val`, `left`, `right`) and a `ListNode` class (`val`, `next`).  
+> Add `from __future__ import annotations` (or define the classes first) so the type hints work on every Python 3 version.
+
 ## 🧠 Part 1: **Tree Recursion Patterns**
 
 ### 🔹 Pattern 1: DFS Traversals (Preorder, Inorder, Postorder)
 
-```java
-// Inorder: Left → Node → Right
-void inorder(TreeNode root) {
-    if (root == null) return;
-    inorder(root.left);
-    System.out.print(root.val + " ");
-    inorder(root.right);
-}
+```python
+# Inorder: Left → Node → Right
+def inorder(root: TreeNode | None) -> None:
+    if root is None:
+        return
+    inorder(root.left)
+    print(root.val, end=" ")
+    inorder(root.right)
 ```
 
 - ✅ Preorder → `Node → Left → Right`
@@ -25,11 +28,11 @@ void inorder(TreeNode root) {
 
 ### 🔹 Pattern 2: Find Height (Max Depth)
 
-```java
-int height(TreeNode root) {
-    if (root == null) return 0;
-    return 1 + Math.max(height(root.left), height(root.right));
-}
+```python
+def height(root: TreeNode | None) -> int:
+    if root is None:
+        return 0
+    return 1 + max(height(root.left), height(root.right))
 ```
 
 📌 Pattern: **Bottom-up recursion**  
@@ -39,14 +42,15 @@ int height(TreeNode root) {
 
 ### 🔹 Pattern 3: Count Paths / Path Sum / Root-to-Leaf
 
-```java
-boolean hasPathSum(TreeNode root, int target) {
-    if (root == null) return false;
-    if (root.left == null && root.right == null) return root.val == target;
-    
-    return hasPathSum(root.left, target - root.val) ||
-           hasPathSum(root.right, target - root.val);
-}
+```python
+def has_path_sum(root: TreeNode | None, target: int) -> bool:
+    if root is None:
+        return False
+    if root.left is None and root.right is None:
+        return root.val == target
+
+    return (has_path_sum(root.left, target - root.val) or
+            has_path_sum(root.right, target - root.val))
 ```
 
 📌 Pattern: **Top-down decision making**, no return value building (in simpler form).
@@ -55,16 +59,17 @@ boolean hasPathSum(TreeNode root, int target) {
 
 ### 🔹 Pattern 4: Lowest Common Ancestor (LCA)
 
-```java
-TreeNode lca(TreeNode root, TreeNode p, TreeNode q) {
-    if (root == null || root == p || root == q) return root;
+```python
+def lca(root: TreeNode | None, p: TreeNode, q: TreeNode) -> TreeNode | None:
+    if root is None or root is p or root is q:
+        return root
 
-    TreeNode left = lca(root.left, p, q);
-    TreeNode right = lca(root.right, p, q);
+    left = lca(root.left, p, q)
+    right = lca(root.right, p, q)
 
-    if (left != null && right != null) return root; // current is LCA
-    return left != null ? left : right;
-}
+    if left and right:
+        return root  # current is LCA
+    return left or right
 ```
 
 📌 **Divide and conquer** with return values.
@@ -75,14 +80,14 @@ TreeNode lca(TreeNode root, TreeNode p, TreeNode q) {
 
 ### 🔹 Pattern 1: Reverse a Linked List Recursively
 
-```java
-ListNode reverse(ListNode head) {
-    if (head == null || head.next == null) return head;
-    ListNode newHead = reverse(head.next);
-    head.next.next = head;
-    head.next = null;
-    return newHead;
-}
+```python
+def reverse(head: ListNode | None) -> ListNode | None:
+    if head is None or head.next is None:
+        return head
+    new_head = reverse(head.next)
+    head.next.next = head
+    head.next = None
+    return new_head
 ```
 
 🧠 **Recursive unwinding** does the reversal magic.
@@ -91,15 +96,13 @@ ListNode reverse(ListNode head) {
 
 ### 🔹 Pattern 2: Find Mid Node (Helper for Rec Merge Sort)
 
-```java
-ListNode findMid(ListNode head) {
-    ListNode slow = head, fast = head;
-    while (fast != null && fast.next != null && fast.next.next != null) {
-        slow = slow.next;
-        fast = fast.next.next;
-    }
-    return slow;
-}
+```python
+def find_mid(head: ListNode) -> ListNode:
+    slow = fast = head
+    while fast and fast.next and fast.next.next:
+        slow = slow.next
+        fast = fast.next.next
+    return slow
 ```
 
 📌 Used in **Divide & Conquer** patterns.
@@ -108,19 +111,19 @@ ListNode findMid(ListNode head) {
 
 ### 🔹 Pattern 3: Merge Two Sorted Linked Lists (Recursively)
 
-```java
-ListNode merge(ListNode l1, ListNode l2) {
-    if (l1 == null) return l2;
-    if (l2 == null) return l1;
-    
-    if (l1.val < l2.val) {
-        l1.next = merge(l1.next, l2);
-        return l1;
-    } else {
-        l2.next = merge(l1, l2.next);
-        return l2;
-    }
-}
+```python
+def merge(l1: ListNode | None, l2: ListNode | None) -> ListNode | None:
+    if l1 is None:
+        return l2
+    if l2 is None:
+        return l1
+
+    if l1.val < l2.val:
+        l1.next = merge(l1.next, l2)
+        return l1
+    else:
+        l2.next = merge(l1, l2.next)
+        return l2
 ```
 
 💡 You can use this as part of **Merge Sort** too.
@@ -129,21 +132,21 @@ ListNode merge(ListNode l1, ListNode l2) {
 
 ### 🔹 Pattern 4: Check Palindrome (Recursive Two Pointer)
 
-```java
-ListNode frontPointer;
+```python
+def is_palindrome(head: ListNode | None) -> bool:
+    front_pointer = head
 
-boolean isPalindrome(ListNode head) {
-    frontPointer = head;
-    return recursivelyCheck(head);
-}
+    def recursively_check(current: ListNode | None) -> bool:
+        nonlocal front_pointer
+        if current is None:
+            return True
+        if not recursively_check(current.next):
+            return False
+        is_equal = current.val == front_pointer.val
+        front_pointer = front_pointer.next
+        return is_equal
 
-boolean recursivelyCheck(ListNode current) {
-    if (current == null) return true;
-    if (!recursivelyCheck(current.next)) return false;
-    boolean isEqual = (current.val == frontPointer.val);
-    frontPointer = frontPointer.next;
-    return isEqual;
-}
+    return recursively_check(head)
 ```
 
 🔥 Classic recursive technique using stack-like behavior.

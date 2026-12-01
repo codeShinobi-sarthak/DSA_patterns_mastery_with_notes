@@ -4,7 +4,7 @@
 The **Sweep Line Algorithm** is a way to process **interval-based** problems **efficiently** by:
 1. **Sorting events** (start and end points).
 2. **Sweeping through them in sorted order** (like a scanner moving across a timeline).
-3. **Maintaining active intervals** using a data structure (like a **TreeMap, PriorityQueue, or a Counter**).
+3. **Maintaining active intervals** using a data structure (like a **SortedDict, a heap (`heapq`), or a Counter**).
 
 ---
 
@@ -21,8 +21,8 @@ The **Sweep Line Algorithm** is a way to process **interval-based** problems **e
 You are given a list of meetings as intervals `[start, end]`. Find the maximum number of meetings that happen **at the same time**.
 
 #### **Example**
-```java
-int[][] meetings = {{1, 3}, {2, 6}, {5, 7}, {8, 10}, {9, 12}};
+```python
+meetings = [[1, 3], [2, 6], [5, 7], [8, 10], [9, 12]]
 ```
 🔹 **Visual Representation:**
 ```
@@ -52,37 +52,32 @@ Interval 5:                          9-------12
 
 ---
 
-### **🔥 Java Code (Optimized Using TreeMap)**
-```java
-import java.util.*;
+### **🔥 Python Code (Optimized Using a Dictionary + Sorted Keys)**
+```python
+from collections import defaultdict
 
-class Solution {
-    public int maxOverlappingMeetings(int[][] meetings) {
-        TreeMap<Integer, Integer> events = new TreeMap<>();
 
-        // Step 1: Convert intervals into events
-        for (int[] meeting : meetings) {
-            events.put(meeting[0], events.getOrDefault(meeting[0], 0) + 1); // Meeting starts
-            events.put(meeting[1], events.getOrDefault(meeting[1], 0) - 1); // Meeting ends
-        }
+def max_overlapping_meetings(meetings: list[list[int]]) -> int:
+    events = defaultdict(int)
 
-        int maxMeetings = 0, activeMeetings = 0;
+    # Step 1: Convert intervals into events
+    for start, end in meetings:
+        events[start] += 1  # Meeting starts
+        events[end] -= 1    # Meeting ends
 
-        // Step 2: Sweep through events in sorted order
-        for (int change : events.values()) {
-            activeMeetings += change;
-            maxMeetings = Math.max(maxMeetings, activeMeetings);
-        }
+    max_meetings = active_meetings = 0
 
-        return maxMeetings;
-    }
+    # Step 2: Sweep through events in sorted order
+    for time in sorted(events):
+        active_meetings += events[time]
+        max_meetings = max(max_meetings, active_meetings)
 
-    public static void main(String[] args) {
-        Solution sol = new Solution();
-        int[][] meetings = {{1, 3}, {2, 6}, {5, 7}, {8, 10}, {9, 12}};
-        System.out.println(sol.maxOverlappingMeetings(meetings)); // Output: 3
-    }
-}
+    return max_meetings
+
+
+if __name__ == "__main__":
+    meetings = [[1, 3], [2, 6], [5, 7], [8, 10], [9, 12]]
+    print(max_overlapping_meetings(meetings))  # Output: 3
 ```
 
 ---
@@ -117,8 +112,8 @@ class Solution {
 
 ### **Example**
 Given meetings:
-```java
-int[][] meetings = {{1, 3}, {2, 6}, {5, 7}, {8, 10}, {9, 12}};
+```python
+meetings = [[1, 3], [2, 6], [5, 7], [8, 10], [9, 12]]
 ```
 ### **Step 1: Convert into Events**
 ```
@@ -152,7 +147,7 @@ Sorted Events:  (1, +1), (2, +1), (3, -1), (5, +1), (6, -1), (7, -1), (8, +1), (
 # **2️⃣ Priority Queue (Min-Heap Approach)**
 ### **Concept**
 - **Sort intervals by start time**.
-- Use a **Min-Heap (PriorityQueue)** to track **end times**.
+- Use a **Min-Heap (`heapq`)** to track **end times**.
 - If the current meeting **starts after the earliest ending meeting**, remove it from the heap.
 - The **size of the heap** at any point = **number of active meetings**.
 
@@ -160,8 +155,8 @@ Sorted Events:  (1, +1), (2, +1), (3, -1), (5, +1), (6, -1), (7, -1), (8, +1), (
 
 ### **Example**
 Meetings:
-```java
-int[][] meetings = {{1, 3}, {2, 6}, {5, 7}, {8, 10}, {9, 12}};
+```python
+meetings = [[1, 3], [2, 6], [5, 7], [8, 10], [9, 12]]
 ```
 
 ### **Step 1: Sort by Start Time**
@@ -187,9 +182,9 @@ Sorted Intervals:  [1,3], [2,6], [5,7], [8,10], [9,12]
 
 ---
 
-# **3️⃣ Balanced Tree (TreeMap Approach)**
+# **3️⃣ Balanced Tree (`SortedDict` Approach)**
 ### **Concept**
-- **Use a `TreeMap<Integer, Integer>`** to store **time points**.
+- **Use a `SortedDict`** (from `sortedcontainers`) to store **time points**.
    - `+1` for meeting start.
    - `-1` for meeting end.
 - **Sweep through keys in sorted order**, tracking active meetings.
@@ -198,13 +193,13 @@ Sorted Intervals:  [1,3], [2,6], [5,7], [8,10], [9,12]
 
 ### **Example**
 Meetings:
-```java
-int[][] meetings = {{1, 3}, {2, 6}, {5, 7}, {8, 10}, {9, 12}};
+```python
+meetings = [[1, 3], [2, 6], [5, 7], [8, 10], [9, 12]]
 ```
 
-### **Step 1: Convert to TreeMap**
+### **Step 1: Convert to SortedDict**
 ```
-TreeMap: { 1:+1, 2:+1, 3:-1, 5:+1, 6:-1, 7:-1, 8:+1, 9:+1, 10:-1, 12:-1 }
+SortedDict: { 1:+1, 2:+1, 3:-1, 5:+1, 6:-1, 7:-1, 8:+1, 9:+1, 10:-1, 12:-1 }
 ```
 
 ### **Step 2: Sweep Line Execution**
@@ -230,13 +225,13 @@ TreeMap: { 1:+1, 2:+1, 3:-1, 5:+1, 6:-1, 7:-1, 8:+1, 9:+1, 10:-1, 12:-1 }
 |----------|----------|----------------|
 | **Sorting + Iteration** | Small constraints (`n <= 10^5`) | `O(n log n)` |
 | **Priority Queue (Heap)** | Need dynamic updates | `O(n log n)` |
-| **TreeMap (Balanced BST)** | Need range queries efficiently | `O(n log n)` |
+| **SortedDict (Balanced BST)** | Need range queries efficiently | `O(n log n)` |
 
 ---
 
 # **💥 Conclusion**
 1. **Sorting + Iteration** → **Simple & effective for counting problems**
-2. **Min-Heap (PriorityQueue)** → **Great for interval scheduling (like meeting rooms)**
-3. **TreeMap (Balanced BST)** → **Best for range queries & precise interval tracking**
+2. **Min-Heap (`heapq`)** → **Great for interval scheduling (like meeting rooms)**
+3. **SortedDict (Balanced BST)** → **Best for range queries & precise interval tracking**
 
 🔥🔥🔥 We just **mastered Sweep Line like PROS!** Want to try an **advanced problem** next? 🚀

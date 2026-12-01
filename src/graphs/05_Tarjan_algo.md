@@ -40,41 +40,41 @@
 *   `n`: The **number of nodes** in the graph.
 *   `G`: The graph, represented as an **adjacency list** of directed edges. Both `n` and `G` are inputs.
 *   `id`: A counter used to assign a **unique ID** (like a timestamp) to each node as it's visited.
-*   `sccCount`: Tracks the **number of SCCs found**.
+*   `scc_count`: Tracks the **number of SCCs found**.
 *   **Auxiliary Arrays**:
-   *   `IDs`: Stores the **ID** assigned to each node. Also indicates if a node has been **visited** (if `IDs[i]` is `unvisited`).
+   *   `ids`: Stores the **ID** assigned to each node. Also indicates if a node has been **visited** (if `ids[i]` is `unvisited`).
    *   `low`: Stores the **low link value** for each node.
-   *   `onStack`: A boolean array tracking whether a node is currently **on the stack**.
+   *   `on_stack`: A boolean array tracking whether a node is currently **on the stack**.
 
 ### 6. How the DFS Works (The Magic! ✨)
 
-*   Start by marking all nodes as `unvisited` (`IDs[i] = unvisited`).
+*   Start by marking all nodes as `unvisited` (`ids[i] = unvisited`).
 *   Start a DFS from an unvisited node and continue until all nodes are visited.
 *   The `dfs` method takes the current node's ID (`at`).
 
-*   **Upon First Visit (`IDs[at] == unvisited`)** 👇:
+*   **Upon First Visit (`ids[at] == unvisited`)** 👇:
    *   Add the current node (`at`) to the stack.
-   *   Mark `onStack[at] = true`.
-   *   Assign `IDs[at] = id`.
+   *   Mark `on_stack[at] = True`.
+   *   Assign `ids[at] = id`.
    *   Initialize `low[at] = id`.
    *   Increment the global `id` counter.
 
 *   **Exploring Neighbors (`to`)** ➡️:
    *   Loop through all neighbors (`to`) of the current node (`at`).
-   *   If `to` is **unvisited** (`IDs[to] == unvisited`), recursively call `dfs(to)`.
+   *   If `to` is **unvisited** (`ids[to] == unvisited`), recursively call `dfs(to)`.
 
 *   **Updating Low Link Values (On Callback/Backtracking) ⬅️** (This happens *after* the recursive call returns):
-   *   Check if the neighbor node (`to`) you just returned from is **on the stack** (`onStack[to] == true`).
-   *   **If `onStack[to]` is true:** Update the current node's (`at`) low link value: `low[at] = min(low[at], low[to])`. This allows low link values to propagate through cycles.
-   *   **If `onStack[to]` is false:** **DO NOT** update `low[at]` using `low[to]`. This prevents contamination from nodes in already found SCCs.
+   *   Check if the neighbor node (`to`) you just returned from is **on the stack** (`on_stack[to] == True`).
+   *   **If `on_stack[to]` is True:** Update the current node's (`at`) low link value: `low[at] = min(low[at], low[to])`. This allows low link values to propagate through cycles.
+   *   **If `on_stack[to]` is False:** **DO NOT** update `low[at]` using `low[to]`. This prevents contamination from nodes in already found SCCs.
 
 *   **Identifying an SCC** ✅:
    *   After visiting all neighbors of `at`, check if the current node is the **start of a strongly connected component**.
-   *   A node `at` starts an SCC if its **ID equals its low link value** (`IDs[at] == low[at]`).
+   *   A node `at` starts an SCC if its **ID equals its low link value** (`ids[at] == low[at]`).
 
 *   **Processing a Found SCC** 📦 Stack Pop
-   *   If `IDs[at] == low[at]`, you've found an SCC.
+   *   If `ids[at] == low[at]`, you've found an SCC.
    *   **Pop nodes off the stack** starting from the top, until you pop the current node (`at`).
-   *   As you pop a node (`popped_node`), mark it as **not on the stack** (`onStack[popped_node] = false`).
-   *   While popping, assign the same ID to all nodes in this SCC (using `IDs[at]`).
-   *   Increment `sccCount`.
+   *   As you pop a node (`popped_node`), mark it as **not on the stack** (`on_stack[popped_node] = False`).
+   *   While popping, assign the same ID to all nodes in this SCC (using `ids[at]`).
+   *   Increment `scc_count`.

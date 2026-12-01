@@ -21,7 +21,7 @@ This technique is mainly used for **cycle detection** in **linked lists** and **
 ---
 
 ## 🔍 **How Fast & Slow Pointers Work?**
-- If there is **no cycle**, the fast pointer reaches `null` first.
+- If there is **no cycle**, the fast pointer reaches `None` first.
 - If there **is a cycle**, the fast pointer will **eventually catch up** to the slow pointer, proving the cycle.
 
 ---
@@ -31,28 +31,27 @@ This technique is mainly used for **cycle detection** in **linked lists** and **
 > Given a linked list, determine if it contains a cycle.
 
 ### ✅ **Optimized Approach (O(n) Time & O(1) Space)**
-```java
-class ListNode {
-    int val;
-    ListNode next;
-    ListNode(int val) { this.val = val; this.next = null; }
-}
+```python
+class ListNode:
+    def __init__(self, val: int):
+        self.val = val
+        self.next = None
 
-public class LinkedListCycle {
-    public static boolean hasCycle(ListNode head) {
-        if (head == null) return false;
 
-        ListNode slow = head, fast = head;
+def has_cycle(head: ListNode | None) -> bool:
+    if head is None:
+        return False
 
-        while (fast != null && fast.next != null) {
-            slow = slow.next;       // Moves one step
-            fast = fast.next.next;  // Moves two steps
+    slow = fast = head
 
-            if (slow == fast) return true; // Cycle detected
-        }
-        return false; // No cycle
-    }
-}
+    while fast and fast.next:
+        slow = slow.next       # Moves one step
+        fast = fast.next.next  # Moves two steps
+
+        if slow is fast:
+            return True  # Cycle detected
+
+    return False  # No cycle
 ```
 ✅ **Time Complexity:** `O(n)`  
 ✅ **Space Complexity:** `O(1)`
@@ -64,20 +63,18 @@ public class LinkedListCycle {
 > Given a linked list, find the middle node.
 
 ### ✅ **Optimized Approach (O(n) Time & O(1) Space)**
-```java
-public class MiddleOfLinkedList {
-    public static ListNode findMiddle(ListNode head) {
-        if (head == null) return null;
+```python
+def find_middle(head: ListNode | None) -> ListNode | None:
+    if head is None:
+        return None
 
-        ListNode slow = head, fast = head;
+    slow = fast = head
 
-        while (fast != null && fast.next != null) {
-            slow = slow.next;      // Moves one step
-            fast = fast.next.next; // Moves two steps
-        }
-        return slow; // Slow pointer will be at the middle
-    }
-}
+    while fast and fast.next:
+        slow = slow.next       # Moves one step
+        fast = fast.next.next  # Moves two steps
+
+    return slow  # Slow pointer will be at the middle
 ```
 ✅ **Time Complexity:** `O(n)`  
 ✅ **Space Complexity:** `O(1)`

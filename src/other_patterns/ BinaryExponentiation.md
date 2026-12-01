@@ -72,33 +72,30 @@ Finally, we return **result**, which will be \( x^n \).
 
 ---
 
-### **6. Code Example in Java** 💻
+### **6. Code Example in Python** 💻
 
-Here’s how you can implement Binary Exponentiation in **Java**:
+Here’s how you can implement Binary Exponentiation in **Python**:
 
-```java
-public class BinaryExponentiation {
-    // Function to calculate x^n using binary exponentiation
-    public static int binaryExponentiation(int x, int n) {
-        int result = 1;
-        while (n > 0) {
-            // If exponent is odd, multiply the result by x
-            if (n % 2 == 1) {
-                result *= x;
-            }
-            // Square the base and halve the exponent
-            x *= x;
-            n /= 2;
-        }
-        return result;
-    }
+```python
+# Calculate x^n using binary exponentiation
+def binary_exponentiation(x: int, n: int) -> int:
+    result = 1
+    while n > 0:
+        # If exponent is odd, multiply the result by x
+        if n % 2 == 1:
+            result *= x
+        # Square the base and halve the exponent
+        x *= x
+        n //= 2
+    return result
 
-    public static void main(String[] args) {
-        int x = 2;
-        int n = 10;
-        System.out.println(binaryExponentiation(x, n)); // Output: 1024
-    }
-}
+
+if __name__ == "__main__":
+    x = 2
+    n = 10
+    print(binary_exponentiation(x, n))  # Output: 1024
+
+# Python's built-in pow(x, n) and pow(x, n, mod) already use fast exponentiation
 ```
 
 ---
@@ -113,26 +110,21 @@ public class BinaryExponentiation {
 
 Here’s a recursive approach for Binary Exponentiation:
 
-```java
-public class BinaryExponentiation {
-    // Recursive function to calculate x^n
-    public static int binaryExponentiationRecursive(int x, int n) {
-        if (n == 0) {
-            return 1; // Base case: x^0 = 1
-        }
-        if (n % 2 == 1) {
-            return x * binaryExponentiationRecursive(x, n - 1); // If n is odd
-        }
-        int half = binaryExponentiationRecursive(x, n / 2); // Recursively compute x^(n/2)
-        return half * half; // Combine the results
-    }
+```python
+# Recursive function to calculate x^n
+def binary_exponentiation_recursive(x: int, n: int) -> int:
+    if n == 0:
+        return 1  # Base case: x^0 = 1
+    if n % 2 == 1:
+        return x * binary_exponentiation_recursive(x, n - 1)  # If n is odd
+    half = binary_exponentiation_recursive(x, n // 2)  # Recursively compute x^(n/2)
+    return half * half  # Combine the results
 
-    public static void main(String[] args) {
-        int x = 2;
-        int n = 10;
-        System.out.println(binaryExponentiationRecursive(x, n)); // Output: 1024
-    }
-}
+
+if __name__ == "__main__":
+    x = 2
+    n = 10
+    print(binary_exponentiation_recursive(x, n))  # Output: 1024
 ```
 
 ### **Explanation**:

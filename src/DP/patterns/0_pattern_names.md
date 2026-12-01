@@ -6,7 +6,7 @@ Each pattern will have:
 - 📖 Concept Explanation (Simple + Visual)
 - 🧠 Recurrence Relation
 - 🔥 Example Problems with Diagrams
-- 💻 Java Code Implementation
+- 💻 Python Code Implementation
 - 🪄 Space Optimizations
 - 🎯 Real-World Interview Problems
 

@@ -43,45 +43,54 @@ Shortest path from A to D via B and C depends on the shortest paths A→B, B→C
 
 ---
 
-#### 🔧 Memoization (Top-Down) — Java Style
-```java
-int fib(int n, int[] dp) {
-    if (n <= 1) return n;
-    if (dp[n] != -1) return dp[n];
-    return dp[n] = fib(n-1, dp) + fib(n-2, dp);
-}
+#### 🔧 Memoization (Top-Down) — Python Style
+```python
+def fib(n: int, dp: dict[int, int]) -> int:
+    if n <= 1:
+        return n
+    if n not in dp:
+        dp[n] = fib(n - 1, dp) + fib(n - 2, dp)
+    return dp[n]
+
+
+# The most Pythonic way: let functools do the caching
+from functools import cache
+
+@cache
+def fib_cached(n: int) -> int:
+    if n <= 1:
+        return n
+    return fib_cached(n - 1) + fib_cached(n - 2)
 ```
 
 ---
 
-#### 🧮 Tabulation (Bottom-Up) — Java Style
-```java
-int fib(int n) {
-    int[] dp = new int[n+1];
-    dp[0] = 0; dp[1] = 1;
-    for (int i = 2; i <= n; i++)
-        dp[i] = dp[i-1] + dp[i-2];
-    return dp[n];
-}
+#### 🧮 Tabulation (Bottom-Up) — Python Style
+```python
+def fib(n: int) -> int:
+    if n <= 1:
+        return n
+    dp = [0] * (n + 1)
+    dp[0], dp[1] = 0, 1
+    for i in range(2, n + 1):
+        dp[i] = dp[i - 1] + dp[i - 2]
+    return dp[n]
 ```
 
 ---
 
 ### 🪄 Space Optimization
 
-👉 Sometimes, you don’t need the whole `dp[]` array — just the **last few values**!
+👉 Sometimes, you don’t need the whole `dp[]` list — just the **last few values**!
 
-```java
-int fib(int n) {
-    if (n <= 1) return n;
-    int prev2 = 0, prev1 = 1;
-    for (int i = 2; i <= n; i++) {
-        int cur = prev1 + prev2;
-        prev2 = prev1;
-        prev1 = cur;
-    }
-    return prev1;
-}
+```python
+def fib(n: int) -> int:
+    if n <= 1:
+        return n
+    prev2, prev1 = 0, 1
+    for _ in range(2, n + 1):
+        prev2, prev1 = prev1, prev1 + prev2
+    return prev1
 ```
 
 🔥 **Boom!** O(n) → O(1) space with the same result!

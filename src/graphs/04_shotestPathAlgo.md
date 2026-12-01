@@ -20,7 +20,7 @@ Imagine you're navigating a road map. At every step, Dijkstra chooses the **chea
 ### 🔄 Step-by-Step
 
 1. Set all distances to ∞, except the source (set to 0).
-2. Use a **priority queue** (min-heap) to always pick the closest unvisited node.
+2. Use a **priority queue** (min-heap via `heapq`) to always pick the closest unvisited node.
 3. For each neighbor of the current node:
 
     * If the new path to neighbor is shorter, update it.

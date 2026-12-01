@@ -9,7 +9,7 @@ Here are **challenging problems** for each variant, ranging from **easy to hard*
 **Problem:**  
 Given a **sorted** array `arr` of size `N`, return the **index** of `target`. If it doesn’t exist, return `-1`.  
 **Example:**
-```java
+```text
 Input: arr = [1, 3, 5, 7, 9], target = 5  
 Output: 2  
 ```
@@ -22,7 +22,7 @@ Output: 2
 **Problem:**  
 Given a **sorted** array, return the index of the **first occurrence** of `target`. If it doesn’t exist, return `-1`.  
 **Example:**
-```java
+```text
 Input: arr = [1, 2, 2, 2, 3, 4], target = 2  
 Output: 1  (first occurrence of 2)  
 ```
@@ -35,7 +35,7 @@ Output: 1  (first occurrence of 2)
 **Problem:**  
 Given a **sorted** array, return the index of the **first element greater than `target`**. If no such element exists, return `-1`.  
 **Example:**
-```java
+```text
 Input: arr = [1, 3, 3, 5, 7], target = 3  
 Output: 3  (first element > 3 is at index 3)  
 ```
@@ -48,7 +48,7 @@ Output: 3  (first element > 3 is at index 3)
 **Problem:**  
 Given a **sorted** array, return the **number of occurrences** of `target`.  
 **Example:**
-```java
+```text
 Input: arr = [1, 2, 2, 2, 3, 4], target = 2  
 Output: 3  (2 appears 3 times)  
 ```
@@ -61,7 +61,7 @@ Output: 3  (2 appears 3 times)
 **Problem:**  
 A sorted array is rotated at some pivot. Find the **index** of `target`.  
 **Example:**
-```java
+```text
 Input: arr = [4, 5, 6, 7, 0, 1, 2], target = 0  
 Output: 4  
 ```
@@ -81,7 +81,7 @@ You are given `stations[]` (positions of gas stations). Insert `K` new stations 
 **Problem:**  
 Given `stalls[]` (positions of stalls) and `C` cows, place cows such that the **minimum distance between them is maximized**.  
 **Example:**
-```java
+```text
 Input: stalls = [1, 2, 8, 4, 9], C = 3  
 Output: 3  
 ```

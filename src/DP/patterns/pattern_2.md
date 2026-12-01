@@ -46,24 +46,26 @@ For each index `i`:
 
 ---
 
-### 💻 Java Code: Decode Ways
+### 💻 Python Code: Decode Ways
 
-```java
-public int numDecodings(String s) {
-    if (s == null || s.length() == 0 || s.charAt(0) == '0') return 0;
-    int n = s.length();
-    int[] dp = new int[n+1];
-    dp[0] = 1; dp[1] = 1;
+```python
+def num_decodings(s: str) -> int:
+    if not s or s[0] == "0":
+        return 0
+    n = len(s)
+    dp = [0] * (n + 1)
+    dp[0] = dp[1] = 1
 
-    for (int i = 2; i <= n; i++) {
-        int oneDigit = Integer.parseInt(s.substring(i-1, i));
-        int twoDigits = Integer.parseInt(s.substring(i-2, i));
+    for i in range(2, n + 1):
+        one_digit = int(s[i - 1:i])
+        two_digits = int(s[i - 2:i])
 
-        if (oneDigit >= 1) dp[i] += dp[i-1];
-        if (twoDigits >= 10 && twoDigits <= 26) dp[i] += dp[i-2];
-    }
-    return dp[n];
-}
+        if one_digit >= 1:
+            dp[i] += dp[i - 1]
+        if 10 <= two_digits <= 26:
+            dp[i] += dp[i - 2]
+
+    return dp[n]
 ```
 
 ---
@@ -82,20 +84,18 @@ Build from 0 → n, using each coin one by one.
 
 ---
 
-### 💻 Java Code: Coin Change (Count Ways)
+### 💻 Python Code: Coin Change (Count Ways)
 
-```java
-public int change(int amount, int[] coins) {
-    int[] dp = new int[amount + 1];
-    dp[0] = 1;
+```python
+def change(amount: int, coins: list[int]) -> int:
+    dp = [0] * (amount + 1)
+    dp[0] = 1
 
-    for (int coin : coins) {
-        for (int i = coin; i <= amount; i++) {
-            dp[i] += dp[i - coin];
-        }
-    }
-    return dp[amount];
-}
+    for coin in coins:
+        for i in range(coin, amount + 1):
+            dp[i] += dp[i - coin]
+
+    return dp[amount]
 ```
 
 💡 **Why this order?**  

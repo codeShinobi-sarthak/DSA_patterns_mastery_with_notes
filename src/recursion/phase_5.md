@@ -3,23 +3,21 @@
 > Used when you need to include/exclude elements — classic recursion intro!
 
 ### 🧩 Core Structure:
-```java
-void solve(int index, List<Integer> current, int[] arr) {
-    if (index == arr.length) {
-        System.out.println(current);
-        return;
-    }
+```python
+def solve(index: int, current: list[int], arr: list[int]) -> None:
+    if index == len(arr):
+        print(current)
+        return
 
-    // Pick the element
-    current.add(arr[index]);
-    solve(index + 1, current, arr);
+    # Pick the element
+    current.append(arr[index])
+    solve(index + 1, current, arr)
 
-    // Backtrack
-    current.remove(current.size() - 1);
+    # Backtrack
+    current.pop()
 
-    // Do NOT pick the element
-    solve(index + 1, current, arr);
-}
+    # Do NOT pick the element
+    solve(index + 1, current, arr)
 ```
 
 ### 🔥 Used In:
@@ -36,25 +34,20 @@ void solve(int index, List<Integer> current, int[] arr) {
 > “Return all subsequences with sum X”, “Return subsets of a string”, etc.
 
 ### 🧩 Core Structure:
-```java
-List<List<Integer>> solve(int index, int[] arr, List<Integer> current) {
-    if (index == arr.length) {
-        List<List<Integer>> base = new ArrayList<>();
-        base.add(new ArrayList<>(current));
-        return base;
-    }
+```python
+def solve(index: int, arr: list[int], current: list[int]) -> list[list[int]]:
+    if index == len(arr):
+        return [current.copy()]
 
-    // Pick
-    current.add(arr[index]);
-    List<List<Integer>> left = solve(index + 1, arr, current);
-    current.remove(current.size() - 1);
+    # Pick
+    current.append(arr[index])
+    left = solve(index + 1, arr, current)
+    current.pop()
 
-    // Not Pick
-    List<List<Integer>> right = solve(index + 1, arr, current);
+    # Not Pick
+    right = solve(index + 1, arr, current)
 
-    left.addAll(right); // Merge results
-    return left;
-}
+    return left + right  # Merge results
 ```
 
 ### 🔥 Used In:
@@ -70,28 +63,26 @@ List<List<Integer>> solve(int index, int[] arr, List<Integer> current) {
 > The ultimate recursive tool: Used in permutations, N-Queens, Sudoku, etc.
 
 ### 🧩 Core Structure:
-```java
-void solve(List<Integer> current, boolean[] used, int[] nums) {
-    if (current.size() == nums.length) {
-        System.out.println(current);
-        return;
-    }
+```python
+def solve(current: list[int], used: list[bool], nums: list[int]) -> None:
+    if len(current) == len(nums):
+        print(current)
+        return
 
-    for (int i = 0; i < nums.length; i++) {
-        if (used[i]) continue;
+    for i in range(len(nums)):
+        if used[i]:
+            continue
 
-        // Choose
-        current.add(nums[i]);
-        used[i] = true;
+        # Choose
+        current.append(nums[i])
+        used[i] = True
 
-        // Recurse
-        solve(current, used, nums);
+        # Recurse
+        solve(current, used, nums)
 
-        // Backtrack
-        current.remove(current.size() - 1);
-        used[i] = false;
-    }
-}
+        # Backtrack
+        current.pop()
+        used[i] = False
 ```
 
 ### 🔥 Used In:

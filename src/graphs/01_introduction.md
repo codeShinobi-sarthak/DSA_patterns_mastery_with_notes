@@ -24,110 +24,93 @@
 
 | Representation                      | Storage                           | Pros                                | Cons |
 | ----------------------------------- | --------------------------------- | ----------------------------------- | ---- |
-| **Adjacency List**                  | Array/List of Lists               | ✓ Space‑efficient for sparse graphs |      |
+| **Adjacency List**                  | List of Lists / dict              | ✓ Space‑efficient for sparse graphs |      |
 | ✓ Easy to iterate neighbors         | ✗ Slower “isConnected?” check     |                                     |      |
 | ✗ Can be verbose to print           |                                   |                                     |      |
-| **Adjacency Matrix**                | 2D Array (V×V)                    | ✓ O(1) to check if edge exists      |      |
+| **Adjacency Matrix**                | 2D List (V×V)                     | ✓ O(1) to check if edge exists      |      |
 | ✓ Simple & compact for dense graphs | ✗ O(V²) space—even when few edges |                                     |      |
 | ✗ Iterating neighbors is O(V)       |                                   |                                     |      |
 
 ---
 
-### 🌱 Java Code Stubs
+### 🌱 Python Code Stubs
 
-```java
-// Represents an edge (optionally weighted)
-class Edge {
-    int from, to;
-    int weight;          // set to 1 if unweighted
+```python
+from dataclasses import dataclass
 
-    Edge(int from, int to) {
-        this(from, to, 1);
-    }
-    Edge(int from, int to, int weight) {
-        this.from = from;
-        this.to = to;
-        this.weight = weight;
-    }
-}
 
-// Graph using adjacency list & matrix
-public class Graph {
-    private final int V;                  // number of vertices
-    private List<List<Edge>> adjList;     // adjacency list
-    private int[][] adjMatrix;            // adjacency matrix
+# Represents an edge (optionally weighted)
+@dataclass
+class Edge:
+    frm: int          # "from" is a reserved word in Python
+    to: int
+    weight: int = 1   # 1 if unweighted
 
-    public Graph(int V, boolean useMatrix) {
-        this.V = V;
-        if (useMatrix) {
-            adjMatrix = new int[V][V];
-        } else {
-            adjList = new ArrayList<>();
-            for (int i = 0; i < V; i++) {
-                adjList.add(new ArrayList<>());
-            }
-        }
-    }
 
-    // Add an undirected edge
-    public void addEdge(int u, int v, int w) {
-        if (adjList != null) {
-            adjList.get(u).add(new Edge(u, v, w));
-            adjList.get(v).add(new Edge(v, u, w));
-        }
-        if (adjMatrix != null) {
-            adjMatrix[u][v] = w;
-            adjMatrix[v][u] = w;
-        }
-    }
+# Graph using adjacency list & matrix
+class Graph:
+    def __init__(self, v: int, use_matrix: bool):
+        self.v = v              # number of vertices
+        self.adj_list = None    # adjacency list
+        self.adj_matrix = None  # adjacency matrix
 
-    // Print adjacency list
-    public void printAdjList() {
-        System.out.println("Adjacency List:");
-        for (int i = 0; i < V; i++) {
-            System.out.print(i + ": ");
-            for (Edge e : adjList.get(i)) {
-                System.out.print("→" + e.to + "(" + e.weight + ") ");
-            }
-            System.out.println();
-        }
-    }
+        if use_matrix:
+            self.adj_matrix = [[0] * v for _ in range(v)]
+        else:
+            self.adj_list = [[] for _ in range(v)]
 
-    // Print adjacency matrix
-    public void printAdjMatrix() {
-        System.out.println("Adjacency Matrix:");
-        for (int i = 0; i < V; i++) {
-            System.out.println(Arrays.toString(adjMatrix[i]));
-        }
-    }
-}
+    # Add an undirected edge
+    def add_edge(self, u: int, v: int, w: int) -> None:
+        if self.adj_list is not None:
+            self.adj_list[u].append(Edge(u, v, w))
+            self.adj_list[v].append(Edge(v, u, w))
+        if self.adj_matrix is not None:
+            self.adj_matrix[u][v] = w
+            self.adj_matrix[v][u] = w
+
+    # Print adjacency list
+    def print_adj_list(self) -> None:
+        print("Adjacency List:")
+        for i in range(self.v):
+            print(f"{i}: ", end="")
+            for e in self.adj_list[i]:
+                print(f"→{e.to}({e.weight}) ", end="")
+            print()
+
+    # Print adjacency matrix
+    def print_adj_matrix(self) -> None:
+        print("Adjacency Matrix:")
+        for row in self.adj_matrix:
+            print(row)
 ```
 
 ---
 
 ### 🔨 Build & Traverse a Simple Graph
 
-```java
-public static void main(String[] args) {
-    int nodes = 5;
-    Graph gList = new Graph(nodes, false);
-    Graph gMatrix = new Graph(nodes, true);
+```python
+def main():
+    nodes = 5
+    g_list = Graph(nodes, False)
+    g_matrix = Graph(nodes, True)
 
-    // Sample edges
-    int[][] edges = {
-        {0, 1, 1}, {0, 2, 3},
-        {1, 3, 2}, {2, 3, 4},
-        {3, 4, 5}
-    };
-    for (int[] e : edges) {
-        gList.addEdge(e[0], e[1], e[2]);
-        gMatrix.addEdge(e[0], e[1], e[2]);
-    }
+    # Sample edges
+    edges = [
+        (0, 1, 1), (0, 2, 3),
+        (1, 3, 2), (2, 3, 4),
+        (3, 4, 5),
+    ]
+    for u, v, w in edges:
+        g_list.add_edge(u, v, w)
+        g_matrix.add_edge(u, v, w)
 
-    // Visualize both representations
-    gList.printAdjList();
-    gMatrix.printAdjMatrix();
-}
+    # Visualize both representations
+    g_list.print_adj_list()
+    g_matrix.print_adj_matrix()
+
+
+if __name__ == "__main__":
+    main()
 ```
 
 ---

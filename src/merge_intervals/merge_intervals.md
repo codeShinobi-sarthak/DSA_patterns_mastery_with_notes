@@ -41,50 +41,41 @@ The **Merge Intervals** pattern is used when solving problems that involve **ove
 
 ---
 
-## 💻 **Java Code Implementation**
+## 💻 **Python Code Implementation**
 
-```java
-import java.util.*;
+```python
+def merge(intervals: list[list[int]]) -> list[list[int]]:
+    if not intervals:
+        return []
 
-public class MergeIntervals {
-    public static int[][] merge(int[][] intervals) {
-        if (intervals.length == 0) return new int[0][];
-        
-        // Step 1: Sort intervals by start time
-        Arrays.sort(intervals, (a, b) -> Integer.compare(a[0], b[0]));
+    # Step 1: Sort intervals by start time
+    intervals.sort(key=lambda interval: interval[0])
 
-        List<int[]> merged = new ArrayList<>();
-        int[] currentInterval = intervals[0];
-        merged.add(currentInterval);
+    current_interval = intervals[0]
+    merged = [current_interval]
 
-        // Step 2: Iterate through intervals
-        for (int[] interval : intervals) {
-            int currentEnd = currentInterval[1];
-            int nextStart = interval[0];
-            int nextEnd = interval[1];
+    # Step 2: Iterate through intervals
+    for interval in intervals:
+        current_end = current_interval[1]
+        next_start, next_end = interval
 
-            if (nextStart <= currentEnd) { // Overlapping intervals
-                currentInterval[1] = Math.max(currentEnd, nextEnd);
-            } else { // Non-overlapping interval, add to result
-                currentInterval = interval;
-                merged.add(currentInterval);
-            }
-        }
+        if next_start <= current_end:  # Overlapping intervals
+            current_interval[1] = max(current_end, next_end)
+        else:  # Non-overlapping interval, add to result
+            current_interval = interval
+            merged.append(current_interval)
 
-        return merged.toArray(new int[merged.size()][]);
-    }
+    return merged
 
-    // Driver Code
-    public static void main(String[] args) {
-        int[][] intervals = {{1,3}, {2,6}, {8,10}, {15,18}};
-        int[][] result = merge(intervals);
 
-        System.out.println("Merged Intervals:");
-        for (int[] interval : result) {
-            System.out.println(Arrays.toString(interval));
-        }
-    }
-}
+# Driver Code
+if __name__ == "__main__":
+    intervals = [[1, 3], [2, 6], [8, 10], [15, 18]]
+    result = merge(intervals)
+
+    print("Merged Intervals:")
+    for interval in result:
+        print(interval)
 ```
 
 ---

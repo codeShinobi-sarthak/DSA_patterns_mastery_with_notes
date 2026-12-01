@@ -3,8 +3,8 @@ Here’s a structured **Heap & Priority Queue Practice Problem List** covering d
 ---
 
 ## **Beginner Level** (Understanding Heap Basics)
-1. **Implement a Min Heap** – [Problem](https://www.geeksforgeeks.org/min-heap-in-java/)
-2. **Implement a Max Heap** – [Problem](https://www.geeksforgeeks.org/max-heap-in-java/)
+1. **Implement a Min Heap** – [Problem](https://www.geeksforgeeks.org/python/min-heap-in-python/)
+2. **Implement a Max Heap** – [Problem](https://www.geeksforgeeks.org/python/max-heap-in-python/)
 3. **Find K largest elements in an array** – [Problem](https://www.geeksforgeeks.org/k-largestor-smallest-elements-in-an-array/)
 4. **Find K smallest elements in an array** – [Problem](https://leetcode.com/problems/kth-smallest-element-in-a-sorted-matrix/)
 5. **Sort an array using a Heap (Heap Sort)** – [Problem](https://www.geeksforgeeks.org/heap-sort/)

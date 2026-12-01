@@ -46,12 +46,11 @@ Because checking connectivity in a graph, or managing group-like problems, is ex
 
 ### 🔍 4.1 `find(x)` – Get the leader (ultimate parent)
 
-```java
-int find(int x) {
-    if (parent[x] != x)
-        parent[x] = find(parent[x]);  // Path compression here
-    return parent[x];
-}
+```python
+def find(x):
+    if parent[x] != x:
+        parent[x] = find(parent[x])  # Path compression here
+    return parent[x]
 ```
 
 **What happens here?**
@@ -62,23 +61,22 @@ int find(int x) {
 
 ### ⚔️ 4.2 `union(x, y)` – Merge the two sets
 
-```java
-void union(int x, int y) {
-    int rootX = find(x);
-    int rootY = find(y);
+```python
+def union(x, y):
+    root_x = find(x)
+    root_y = find(y)
 
-    if (rootX == rootY) return; // already in same set
+    if root_x == root_y:
+        return  # already in same set
 
-    // Attach smaller tree under larger tree
-    if (rank[rootX] < rank[rootY]) {
-        parent[rootX] = rootY;
-    } else if (rank[rootX] > rank[rootY]) {
-        parent[rootY] = rootX;
-    } else {
-        parent[rootY] = rootX;
-        rank[rootX]++;
-    }
-}
+    # Attach smaller tree under larger tree
+    if rank[root_x] < rank[root_y]:
+        parent[root_x] = root_y
+    elif rank[root_x] > rank[root_y]:
+        parent[root_y] = root_x
+    else:
+        parent[root_y] = root_x
+        rank[root_x] += 1
 ```
 
 **What's going on?**
@@ -89,44 +87,33 @@ void union(int x, int y) {
 
 ---
 
-## 🔨 5. **Full Java Code Template**
+## 🔨 5. **Full Python Code Template**
 
-```java
-class DisjointSet {
-    int[] parent;
-    int[] rank;
+```python
+class DisjointSet:
+    def __init__(self, n: int):
+        self.parent = list(range(n))  # Each node is its own parent
+        self.rank = [0] * n
 
-    public DisjointSet(int n) {
-        parent = new int[n];
-        rank = new int[n];
-        for (int i = 0; i < n; i++) {
-            parent[i] = i;  // Each node is its own parent
-            rank[i] = 0;
-        }
-    }
+    def find(self, x: int) -> int:
+        if self.parent[x] != x:
+            self.parent[x] = self.find(self.parent[x])  # Path compression
+        return self.parent[x]
 
-    public int find(int x) {
-        if (parent[x] != x)
-            parent[x] = find(parent[x]); // Path compression
-        return parent[x];
-    }
+    def union(self, x: int, y: int) -> None:
+        root_x = self.find(x)
+        root_y = self.find(y)
 
-    public void union(int x, int y) {
-        int rootX = find(x);
-        int rootY = find(y);
+        if root_x == root_y:
+            return
 
-        if (rootX == rootY) return;
-
-        if (rank[rootX] < rank[rootY]) {
-            parent[rootX] = rootY;
-        } else if (rank[rootX] > rank[rootY]) {
-            parent[rootY] = rootX;
-        } else {
-            parent[rootY] = rootX;
-            rank[rootX]++;
-        }
-    }
-}
+        if self.rank[root_x] < self.rank[root_y]:
+            self.parent[root_x] = root_y
+        elif self.rank[root_x] > self.rank[root_y]:
+            self.parent[root_y] = root_x
+        else:
+            self.parent[root_y] = root_x
+            self.rank[root_x] += 1
 ```
 
 ---

@@ -1,26 +1,22 @@
-### IntelliJ IDEA ###
+### Python ###
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+
+### Virtual environments ###
+.venv/
+venv/
+env/
+
+### Tooling caches ###
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+### PyCharm / IntelliJ ###
 out/
-!**/src/main/**/out/
-!**/src/test/**/out/
-
-### Eclipse ###
-.apt_generated
-.classpath
-.factorypath
-.project
-.settings
-.springBeans
-.sts4-cache
-bin/
-!**/src/main/**/bin/
-!**/src/test/**/bin/
-
-### NetBeans ###
-/nbproject/private/
-/nbbuild/
-/dist/
-/nbdist/
-/.nb-gradle/
 
 ### VS Code ###
 .vscode/

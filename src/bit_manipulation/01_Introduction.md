@@ -41,19 +41,20 @@ So:
 
 ---
 
-### 🧪 Try it in Java
+### 🧪 Try it in Python
 
-```java
-int x = 5;
-System.out.println(Integer.toBinaryString(x)); // prints 101
+```python
+x = 5
+print(bin(x))        # prints 0b101
+print(f"{x:b}")      # prints 101
 ```
 
 Want to go reverse?
 
-```java
-String binary = "101";
-int number = Integer.parseInt(binary, 2);
-System.out.println(number); // prints 5
+```python
+binary = "101"
+number = int(binary, 2)
+print(number)  # prints 5
 ```
 
 ---
@@ -79,7 +80,7 @@ Binary:     0   1   0   1
 
 - Bit manipulation is powerful and fast ⚡
 - All numbers are just a bunch of switches (0s and 1s) 🔘
-- You now know how to **see and convert** between decimal and binary in Java 💻
+- You now know how to **see and convert** between decimal and binary in Python 💻
 - You’re ready to use binary like a sword 🗡️
 
 ---

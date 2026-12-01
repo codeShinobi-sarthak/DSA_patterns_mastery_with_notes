@@ -12,15 +12,15 @@ Build the MST **node by node**, always adding the **cheapest edge** from the cur
 ### 🔧 **How it Works:**
 
 1. Pick any starting node (say, node `0`).
-2. Use a **Min-Heap (PriorityQueue)** to keep track of the smallest edge.
+2. Use a **Min-Heap (`heapq`)** to keep track of the smallest edge.
 3. Keep adding the edge with the **minimum weight** that connects to an unvisited node.
-4. Use a `visited[]` array to make sure no cycles are formed.
+4. Use a `visited` set to make sure no cycles are formed.
 5. Repeat until all nodes are visited.
 
 ### 💡 **Key Data Structures:**
 
 * Priority Queue (for edges)
-* Visited array
+* Visited set
 * Adjacency list with `(neighbor, weight)` pairs
 
 ### ✍️ **Time Complexity:**
@@ -90,7 +90,7 @@ Build the MST **edge by edge**, always choosing the **smallest edge** that **doe
 | **Graph Type**                       | Dense graph (many edges)                                      | Sparse graph (fewer edges)                                    |
 | **Input Format**                     | If given an adjacency list                                    | If given an edge list                                         |
 | **Need for Fast Neighbor Access?**   | Yes, uses adjacency list with a min-heap                      | No, doesn't care about neighbors                              |
-| **Cycle Checking?**                  | Handled implicitly via `visited[]`                            | Handled explicitly via DSU                                    |
+| **Cycle Checking?**                  | Handled implicitly via `visited`                            | Handled explicitly via DSU                                    |
 | **Edge Sorting Involved?**           | No, doesn’t sort edges                                        | Yes, must sort edges first                                    |
 | **Starts From...?**                  | A starting vertex (grows outwards like Dijkstra’s)            | A sorted list of all edges (doesn’t care about start node)    |
 | **Memory Efficient?**                | More memory in dense graphs (priority queue + visited)        | Less memory for sparse graphs (just edge list + DSU)          |

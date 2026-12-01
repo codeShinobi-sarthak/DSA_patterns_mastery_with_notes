@@ -20,83 +20,84 @@ This builds your *pattern recognition* and gets you ready for backtracking later
 **Given:** `arr = {1, 2, 3, 4}`  
 **Task:** Print all elements recursively
 
-```java
-void printArray(int[] arr, int index) {
-    if (index == arr.length) return;
-    System.out.println(arr[index]);
-    printArray(arr, index + 1);
-}
+```python
+def print_array(arr: list[int], index: int) -> None:
+    if index == len(arr):
+        return
+    print(arr[index])
+    print_array(arr, index + 1)
 ```
 
 ---
 
 ### 🧩 2. Find Maximum Element in Array
 
-```java
-int maxInArray(int[] arr, int index) {
-    if (index == arr.length - 1) return arr[index];
-    return Math.max(arr[index], maxInArray(arr, index + 1));
-}
+```python
+def max_in_array(arr: list[int], index: int) -> int:
+    if index == len(arr) - 1:
+        return arr[index]
+    return max(arr[index], max_in_array(arr, index + 1))
 ```
 
 ---
 
 ### 🧩 3. Check if Array is Sorted (Strictly Increasing)
 
-```java
-boolean isSorted(int[] arr, int index) {
-    if (index == arr.length - 1) return true;
-    return arr[index] < arr[index + 1] && isSorted(arr, index + 1);
-}
+```python
+def is_sorted(arr: list[int], index: int) -> bool:
+    if index == len(arr) - 1:
+        return True
+    return arr[index] < arr[index + 1] and is_sorted(arr, index + 1)
 ```
 
 ---
 
 ### 🧩 4. Linear Search (Find target in array)
 
-```java
-boolean linearSearch(int[] arr, int index, int target) {
-    if (index == arr.length) return false;
-    if (arr[index] == target) return true;
-    return linearSearch(arr, index + 1, target);
-}
+```python
+def linear_search(arr: list[int], index: int, target: int) -> bool:
+    if index == len(arr):
+        return False
+    if arr[index] == target:
+        return True
+    return linear_search(arr, index + 1, target)
 ```
 
 ---
 
 ### 🧩 5. All Indices of a Target in Array
 
-```java
-void findAllIndices(int[] arr, int index, int target, List<Integer> result) {
-    if (index == arr.length) return;
-    if (arr[index] == target) result.add(index);
-    findAllIndices(arr, index + 1, target, result);
-}
+```python
+def find_all_indices(arr: list[int], index: int, target: int, result: list[int]) -> None:
+    if index == len(arr):
+        return
+    if arr[index] == target:
+        result.append(index)
+    find_all_indices(arr, index + 1, target, result)
 ```
 
 ---
 
 ### 🧩 6. Reverse a String Recursively (in-place if possible)
 
-```java
-String reverse(String str) {
-    if (str.length() <= 1) return str;
-    return reverse(str.substring(1)) + str.charAt(0);
-}
+```python
+def reverse(text: str) -> str:
+    if len(text) <= 1:
+        return text
+    return reverse(text[1:]) + text[0]
 ```
 
-🧠 *Challenge:* Try reversing a `char[]` in-place using a helper method with `start` and `end` pointers.
+🧠 *Challenge:* Strings are immutable in Python, so try reversing a **list of characters** in-place using a helper method with `start` and `end` pointers.
 
 ---
 
 ## 📝 Bonus Challenge: Palindrome Check (String)
 
-```java
-boolean isPalindrome(String str, int start, int end) {
-    if (start >= end) return true;
-    return str.charAt(start) == str.charAt(end) &&
-           isPalindrome(str, start + 1, end - 1);
-}
+```python
+def is_palindrome(text: str, start: int, end: int) -> bool:
+    if start >= end:
+        return True
+    return text[start] == text[end] and is_palindrome(text, start + 1, end - 1)
 ```
 
 ---
